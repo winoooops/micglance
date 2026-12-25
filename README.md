@@ -6,7 +6,24 @@ Check your microphone at a glance while you play, stream, or join a call. Press 
 
 **[Download MicGlance v0.0.1 for Windows x64](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip)** · [SHA-256 checksum](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip.sha256) · [Release notes](https://github.com/winoooops/micglance/releases/tag/v0.0.1)
 
-This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. The command line works on its own. This repository hosts downloads and documentation. The application source is private.
+This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. The command line works on its own.
+
+> [!NOTE]
+> Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
+
+## MicGlance in action
+
+<table>
+  <tr>
+    <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance settings with the microphone muted, F13 assigned and the badge set to 1.5 seconds" width="100%"></td>
+    <td width="62%">
+      <img src="screenshots/badge-live.jpg" alt="Green Live badge at the top right and a green border for an unmuted mic" width="100%"><br>
+      <img src="screenshots/banner-muted.jpg" alt="Red Muted banner at the top center and a red border for a muted mic" width="100%">
+    </td>
+  </tr>
+</table>
+
+The **settings panel** is on the left. The demos on the right show the **Live badge** and **Muted banner** with matching screen borders. The microphone states are simulated in the demos. You can use the border on its own or with either indicator.
 
 ## Get started
 
@@ -89,4 +106,6 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
 
-[Report an issue](https://github.com/winoooops/micglance/issues/new) with your Windows version, MicGlance version, and steps to reproduce. Remove device IDs and personal paths from logs or screenshots before posting.
+## Feedback
+
+Search [existing issues](https://github.com/winoooops/micglance/issues) before opening a new one. For a bug, include your Windows version, MicGlance version, and steps to reproduce. For a feature request, describe what you want to do and how the change would help. Remove device IDs and personal paths from logs or screenshots before posting.

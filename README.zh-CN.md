@@ -6,7 +6,24 @@
 
 **[下载 MicGlance v0.0.1（Windows x64）](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip)** · [SHA-256 校验文件](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.1)
 
-当前版本为原型版，尚未进行代码签名。设置面板需要 Microsoft Edge WebView2，命令行工具可独立使用。本仓库提供软件下载和使用文档，应用源码保存在私有仓库中。
+当前版本为原型版，尚未进行代码签名。设置面板需要 Microsoft Edge WebView2，命令行工具可独立使用。
+
+> [!NOTE]
+> 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。
+
+## 界面与效果预览
+
+<table>
+  <tr>
+    <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance 设置面板，麦克风已静音，快捷键为 F13，状态标记显示 1.5 秒" width="100%"></td>
+    <td width="62%">
+      <img src="screenshots/badge-live.jpg" alt="右上角的绿色 Live 标记和绿色边框，表示麦克风未静音" width="100%"><br>
+      <img src="screenshots/banner-muted.jpg" alt="顶部中央的红色 Muted 横幅和红色边框，表示麦克风已静音" width="100%">
+    </td>
+  </tr>
+</table>
+
+左侧是**设置面板**。右侧两张演示图模拟了麦克风的两种状态。未静音时，右上角显示绿色 **Live 标记**。静音时，顶部中央显示红色 **Muted 横幅**。**屏幕边框**会随状态变色，可以单独使用，也可以搭配标记或横幅。
 
 ## 快速上手
 
@@ -91,4 +108,6 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
 
-如需[反馈问题](https://github.com/winoooops/micglance/issues/new)，请附上 Windows 版本、MicGlance 版本和复现步骤。公开日志或截图前，请移除设备 ID 和个人目录路径。
+## 反馈与建议
+
+提交前请先搜索[已有问题](https://github.com/winoooops/micglance/issues)。反馈故障时，请附上 Windows 版本、MicGlance 版本和复现步骤。提出功能需求时，请说明使用场景以及希望解决的问题。公开日志或截图前，请移除设备 ID 和个人目录路径。
