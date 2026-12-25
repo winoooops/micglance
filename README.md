@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 Check your microphone at a glance while you play, stream, or join a call. Press a hotkey to toggle Windows microphone mute. Show the result on your main screen or a second monitor.
 
-**[Download MicGlance v0.0.1 for Windows x64](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip)** · [SHA-256 checksum](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip.sha256) · [Release notes](https://github.com/winoooops/micglance/releases/tag/v0.0.1)
+**[Download MicGlance v0.0.2 for Windows x64](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** · [SHA-256 checksum](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) · [Release notes](https://github.com/winoooops/micglance/releases/tag/v0.0.2)
 
 This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. The command line works on its own.
 
@@ -17,13 +17,22 @@ This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. 
   <tr>
     <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance settings with the microphone muted, F13 assigned and the badge set to 1.5 seconds" width="100%"></td>
     <td width="62%">
-      <img src="screenshots/badge-live.jpg" alt="Green Live badge at the top right and a green border for an unmuted mic" width="100%"><br>
-      <img src="screenshots/banner-muted.jpg" alt="Red Muted banner at the top center and a red border for a muted mic" width="100%">
+      <img src="screenshots/badge-live.png" alt="Green Live badge at the top right and a green border for an unmuted mic" width="100%"><br>
+      <img src="screenshots/banner-muted.png" alt="Red Muted banner at the top center and a red border for a muted mic" width="100%">
     </td>
   </tr>
 </table>
 
-The **settings panel** is on the left. The demos on the right show the **Live badge** and **Muted banner** with matching screen borders. The microphone states are simulated in the demos. You can use the border on its own or with either indicator.
+The **settings panel** is on the left. The demos on the right show the **Live badge** in the top-right corner and the **Mic muted banner** at the top center. The border follows the mic state and works independently of either indicator. The demos use simulated microphone states.
+
+<details>
+<summary>Compare the badge and banner for all three mic states</summary>
+
+![Badges on the left and banners on the right for live, muted, and disconnected microphones](screenshots/indicators.png)
+
+The banner shows a waveform when live and six dots when muted. These are fixed status symbols. They do not measure your voice level.
+
+</details>
 
 ## Get started
 
@@ -38,7 +47,7 @@ Close the panel with **Esc** to keep MicGlance running in the tray. Right-click 
 | --- | --- |
 | 🟢 Live | The selected input is unmuted. |
 | 🔴 Muted | The selected input is muted. |
-| 🟠 Offline | MicGlance cannot read the selected input. Check the connection or choose another device. |
+| 🟠 Offline / Disconnected | MicGlance cannot read the selected input. Check the connection or choose another device. |
 
 **Live** reports the Windows input state. A game or calling app may still use its own mute switch, push-to-talk key, input device, or voice threshold.
 
@@ -101,7 +110,7 @@ For a timed badge with an always-visible border, run the tray without opening th
 Download the ZIP and its checksum to the same folder. Run this in PowerShell there. A matching download returns `True`.
 
 ```powershell
-$zip = 'MicGlance-0.0.1-win-x64.zip'
+$zip = 'MicGlance-0.0.2-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```

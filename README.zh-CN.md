@@ -4,7 +4,7 @@
 
 打游戏、直播或开会时，按一下快捷键就能切换 Windows 麦克风的静音状态。你可以把状态提示放在主屏或副屏上，随时查看麦克风是否静音。
 
-**[下载 MicGlance v0.0.1（Windows x64）](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip)** · [SHA-256 校验文件](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.1)
+**[下载 MicGlance v0.0.2（Windows x64）](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** · [SHA-256 校验文件](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.2)
 
 当前版本为原型版，尚未进行代码签名。设置面板需要 Microsoft Edge WebView2，命令行工具可独立使用。
 
@@ -17,13 +17,22 @@
   <tr>
     <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance 设置面板，麦克风已静音，快捷键为 F13，状态标记显示 1.5 秒" width="100%"></td>
     <td width="62%">
-      <img src="screenshots/badge-live.jpg" alt="右上角的绿色 Live 标记和绿色边框，表示麦克风未静音" width="100%"><br>
-      <img src="screenshots/banner-muted.jpg" alt="顶部中央的红色 Muted 横幅和红色边框，表示麦克风已静音" width="100%">
+      <img src="screenshots/badge-live.png" alt="右上角的绿色 Live 标记和绿色边框，表示麦克风未静音" width="100%"><br>
+      <img src="screenshots/banner-muted.png" alt="顶部中央的红色 Muted 横幅和红色边框，表示麦克风已静音" width="100%">
     </td>
   </tr>
 </table>
 
-左侧是**设置面板**。右侧两张演示图模拟了麦克风的两种状态。未静音时，右上角显示绿色 **Live 标记**。静音时，顶部中央显示红色 **Muted 横幅**。**屏幕边框**会随状态变色，可以单独使用，也可以搭配标记或横幅。
+左侧是**设置面板**。右侧两张演示图模拟了麦克风的两种状态。未静音时，右上角显示绿色 **Live 标记**。静音时，顶部中央显示带有红色静音图标的 **Mic muted 横幅**。**屏幕边框**会随状态变色，可以单独使用，也可以搭配标记或横幅。
+
+<details>
+<summary>对比麦克风在三种状态下的标记和横幅</summary>
+
+![左列为状态标记，右列为横幅，从上到下依次为未静音、已静音和设备断开](screenshots/indicators.png)
+
+未静音时，横幅右侧显示波形图标。静音后，图标变为六个圆点。它们是固定的状态符号，不反映实时音量。
+
+</details>
 
 ## 快速上手
 
@@ -38,7 +47,7 @@
 | --- | --- |
 | 🟢 Live | 所选麦克风未静音。 |
 | 🔴 Muted | 所选麦克风已静音。 |
-| 🟠 Offline | 无法读取所选麦克风的状态。请检查设备连接或选择其他麦克风。 |
+| 🟠 Offline / Disconnected | 无法读取所选麦克风的状态。请检查设备连接或选择其他麦克风。 |
 
 **Live** 表示 Windows 中的麦克风未静音。游戏或通话软件还可以单独设置静音、按键说话、输入设备或语音激活阈值，因此对方不一定能听到你说话。
 
@@ -103,7 +112,7 @@
 将 ZIP 和校验文件下载到同一目录，在该目录中打开 PowerShell 并运行以下命令。返回 `True` 表示校验值一致。
 
 ```powershell
-$zip = 'MicGlance-0.0.1-win-x64.zip'
+$zip = 'MicGlance-0.0.2-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
