@@ -1,0 +1,94 @@
+# MicGlance
+
+[English](README.md) · 简体中文
+
+打游戏、直播或开会时，按一下快捷键就能切换 Windows 麦克风的静音状态。你可以把状态提示放在主屏或副屏上，随时查看麦克风是否静音。
+
+**[下载 MicGlance v0.0.1（Windows x64）](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip)** · [SHA-256 校验文件](https://github.com/winoooops/micglance/releases/download/v0.0.1/MicGlance-0.0.1-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.1)
+
+当前版本为原型版，尚未进行代码签名。设置面板需要 Microsoft Edge WebView2，命令行工具可独立使用。本仓库提供软件下载和使用文档，应用源码保存在私有仓库中。
+
+## 快速上手
+
+1. 点击上方的 **Windows x64 下载链接**，解压 ZIP 文件。GitHub 自动生成的 `Source code` 压缩包只包含本仓库的文档。
+2. 如果有旧版 MicGlance 在托盘中运行，请先退出。双击 `micglance-desktop.exe`，选择要控制的麦克风，或使用 Windows 默认输入设备。
+3. 点击 **Preview（预览）** 查看效果，预览不会改变静音状态。首次使用默认配置时，屏幕顶部中央会显示 1.5 秒的横幅。
+4. 按 **F9** 或单击托盘图标切换静音。点击 **Global shortcut（全局快捷键）** 旁的按键按钮即可录入新按键或组合键。普通键盘、可编程小键盘以及能发送键盘按键的脚踏板都可以使用。
+
+按 **Esc** 收起面板后，MicGlance 会留在系统托盘中。右键单击托盘图标，可以重新打开设置或退出程序。
+
+| 状态提示 | Windows 麦克风状态 |
+| --- | --- |
+| 🟢 Live | 所选麦克风未静音。 |
+| 🔴 Muted | 所选麦克风已静音。 |
+| 🟠 Offline | 无法读取所选麦克风的状态。请检查设备连接或选择其他麦克风。 |
+
+**Live** 表示 Windows 中的麦克风未静音。游戏或通话软件还可以单独设置静音、按键说话、输入设备或语音激活阈值，因此对方不一定能听到你说话。
+
+## 设置屏幕提示
+
+先在 **Display effects（屏幕效果）** 中选择显示器。只有一台显示器时，选择框会变灰。所选显示器断开后，提示会暂时移到主屏，重新连接后自动恢复。
+
+| 想要的效果 | 设置方法 |
+| --- | --- |
+| 短暂提示 | 选择顶部中央的 **Banner（横幅）** 或右上角的 **Badge（状态标记）**。关闭 **Keep visible（常驻显示）**，将显示时长设为 0.1 至 60 秒。 |
+| 在副屏常驻显示 | 选择副屏，选中 **Badge** 或 **Banner**，再开启 **Keep visible**。 |
+| 只显示边框 | 将 **Status indicator（状态提示）** 设为 **Off（关闭）**，开启 **Screen border（屏幕边框）**。 |
+| 常驻边框和短暂标记 | 开启 **Screen border**，选择 **Badge**，关闭 **Keep visible**。标记消失后，边框仍会保留。 |
+
+开启 **Only in games or fullscreen（仅在游戏或全屏时显示）** 后，只有当 Apex Legends 或全屏窗口位于前台时，边框才会出现。希望在桌面上也看到边框时，请关闭此选项。如果独占全屏模式遮住了提示，可以尝试无边框窗口模式。
+
+## 在 PowerShell 中使用命令行
+
+在解压目录中打开 PowerShell。即使桌面程序已退出，也可以使用以下命令。
+
+```powershell
+.\micglance.exe status
+.\micglance.exe mute
+.\micglance.exe unmute
+.\micglance.exe toggle
+.\micglance.exe devices
+.\micglance.exe displays
+.\micglance.exe status --json
+```
+
+以上命令依次用于查看状态、静音、取消静音、切换静音、列出麦克风、列出显示器和以 JSON 格式查看状态。
+
+要让边框常驻，并在切换静音时短暂显示右上角标记，可以用以下命令启动托盘程序并完成设置，无需打开面板。
+
+```powershell
+.\micglance.exe start
+.\micglance.exe config set indicator badge
+.\micglance.exe config set duration-ms 1500
+.\micglance.exe config set persistent off
+.\micglance.exe config set border on
+.\micglance.exe config set games off
+.\micglance.exe preview
+.\micglance.exe effects
+```
+
+- **保存了设置，屏幕却没有变化？** 运行 `.\micglance.exe effects`，检查正在运行的托盘版本、已保存的设置和当前可见的提示。屏幕效果、全局快捷键和提示音都需要托盘程序运行。预览会临时忽略游戏限制。
+- 运行 `.\micglance.exe panel` 打开设置，`.\micglance.exe quit` 退出托盘程序，`.\micglance.exe --help` 查看全部命令。
+- 编写脚本时可添加 `--json`。退出码 `0` 表示成功，`1` 表示操作失败，`2` 表示参数有误。错误信息写入标准错误流。
+
+## 安装、更新与卸载
+
+**便携使用**　解压后即可运行。如果希望通过命令行启动桌面程序，请将两个可执行文件放在同一目录中。
+
+**可选安装**　在解压目录中打开 PowerShell，运行 `.\Install.ps1`。脚本会将程序复制到 `%LOCALAPPDATA%\Programs\MicGlance\bin`，并创建一个 Raycast 也能识别的开始菜单快捷方式。安装不会修改 PATH，也不会设置开机启动。
+
+**更新**　退出托盘程序，解压新版本后重新运行安装脚本，或替换便携版文件。为兼容早期版本，偏好设置仍保存在 `%LOCALAPPDATA%\MicGlance5\preferences.json` 中。
+
+**卸载**　退出托盘程序，删除便携目录或安装目录中的两个 MicGlance 可执行文件。如果安装过快捷方式，也请从开始菜单中删除。只有需要重置设置时才删除偏好设置文件。
+
+## 校验下载文件
+
+将 ZIP 和校验文件下载到同一目录，在该目录中打开 PowerShell 并运行以下命令。返回 `True` 表示校验值一致。
+
+```powershell
+$zip = 'MicGlance-0.0.1-win-x64.zip'
+$expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
+(Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
+```
+
+如需[反馈问题](https://github.com/winoooops/micglance/issues/new)，请附上 Windows 版本、MicGlance 版本和复现步骤。公开日志或截图前，请移除设备 ID 和个人目录路径。
