@@ -1,0 +1,149 @@
+"""Validate the two packages, publish a release and refresh the download links."""
+import hashlib
+import json
+from pathlib import Path
+import plistlib
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+REPO = "winoooops/micglance"
+URL = f"https://github.com/{REPO}"
+MAC = "macos-arm64"
+WIN = "win-x64"
+GUIDES = ["README.md", "README.zh-CN.md"]
+TAG = re.compile(r"v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
+
+
+def version(tag):
+    match = TAG.fullmatch(tag)
+    if not match:
+        raise ValueError(f"Invalid release tag {tag}")
+    return tuple(map(int, match.groups()))
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def verify(tag, folder):
+    version(tag)
+    result = {}
+    for platform in (MAC, WIN):
+        name = f"MicGlance-{tag[1:]}-{platform}.zip"
+        path = folder / name
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        checksum = folder / (name + ".sha256")
+        check(checksum.read_text("ascii").split() == [digest, name], f"Bad checksum for {name}")
+        result[name] = digest
+        result[checksum.name] = hashlib.sha256(checksum.read_bytes()).hexdigest()
+        with zipfile.ZipFile(path) as z:
+            base = "MicGlance.app/Contents/"
+            if platform == MAC:
+                binaries = [base + "MacOS/" + n for n in ("micglance", "micglance-desktop")]
+                expected = binaries + [base + p for p in (
+                    "Resources/MicGlance.icns", "Info.plist", "_CodeSignature/CodeResources")]
+            else:
+                binaries = ["micglance.exe", "micglance-desktop.exe"]
+                expected = binaries + ["Readme.txt", "Readme.zh-CN.txt", "Install.ps1"]
+            files = [i.filename for i in z.infolist() if not i.is_dir()]
+            check(sorted(files) == sorted(expected), f"Unexpected contents in {name}")
+            check(not z.testzip(), f"Corrupt package {name}")
+            if platform == MAC:
+                info = plistlib.loads(z.read(base + "Info.plist"))
+                check(info["CFBundleShortVersionString"] == tag[1:], "Wrong app version")
+            for binary in binaries:
+                data = z.read(binary)
+                if platform == MAC:
+                    check(struct.unpack_from("<II", data) == (0xfeedfacf, 0x0100000c),
+                          "Expected arm64 Mach-O")
+                    check(z.getinfo(binary).external_attr >> 16 & 0o111, "Missing execute bits")
+                else:
+                    pe = struct.unpack_from("<I", data, 60)[0]
+                    check(data[:2] == b"MZ" and data[pe:pe+6] == b"PE\0\0\x64\x86",
+                          "Expected x64 PE")
+        print(f"Verified {name}  {digest}")
+    return result
+
+
+def update_links(text, tag):
+    # Only touch download names, release links and version labels.
+    return re.sub(r"(?<=MicGlance-)\d+\.\d+\.\d+|(?<=v)\d+\.\d+\.\d+", tag[1:], text)
+
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+
+def gh(*args):
+    return run("gh", "release", *args, "--repo", REPO)
+
+
+def publish(tag, folder):
+    digests = verify(tag, folder)
+    entries = json.loads(gh("list", "--limit", "500", "--json", "tagName,isDraft"))
+    for entry in entries:
+        other = entry["tagName"]
+        if not entry["isDraft"] and TAG.fullmatch(other):
+            check(version(other) <= version(tag), f"Refusing to roll back from {other}")
+
+    def assets():
+        view = json.loads(gh("view", tag, "--json", "assets"))
+        return {a["name"]: a["digest"] for a in view["assets"] if a["state"] == "uploaded"}
+
+    existing = next((e for e in entries if e["tagName"] == tag), None)
+    current = assets() if existing else {}
+    # Re-runs must preserve already published downloads, even for non-reproducible
+    # builds. Verify the original files and use their hashes in the release notes.
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp)
+        for name in digests:
+            if name in current:
+                gh("download", tag, "--pattern", name, "--dir", tmp)
+            else:
+                (copy / name).write_bytes((folder / name).read_bytes())
+        digests = verify(tag, copy)
+        check(all(current[k] == "sha256:" + digests[k] for k in current.keys() & digests.keys()),
+              "An existing asset differs from its GitHub digest")
+
+    for guide in GUIDES:
+        path = Path(guide)
+        updated = update_links(path.read_text(), tag)
+        for name in digests:
+            check(f"/releases/download/{tag}/{name}" in updated, f"Missing {name} in {guide}")
+        path.write_text(updated)
+    if run("git", "status", "--porcelain", "--", *GUIDES):
+        run("git", "commit", "-m", f"Update both download guides for {tag}", "--", *GUIDES)
+    if not existing:
+        if not run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}"):
+            run("git", "tag", "-a", tag, "-m", f"MicGlance {tag} for macOS and Windows")
+            run("git", "push", "origin", f"refs/tags/{tag}")
+        gh("create", tag, "--verify-tag", "--draft", "--title", f"MicGlance {tag}", "--notes", "")
+    missing = [str(folder / name) for name in digests if name not in current]
+    if missing:
+        gh("upload", tag, *missing)
+    uploaded = assets()
+    for name, digest in digests.items():
+        check(uploaded.get(name) == "sha256:" + digest, f"Upload verification failed for {name}")
+    # Never change notes on an already-complete release during a retry.
+    if not existing or existing["isDraft"] or missing:
+        template = Path(".github/release-notes.md").read_text()
+        notes = template.replace("{tag}", tag).replace("{version}", tag[1:])
+        for platform in (MAC, WIN):
+            notes = notes.replace("{" + platform + "}", digests[f"MicGlance-{tag[1:]}-{platform}.zip"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "notes.md"
+            path.write_text(notes)
+            gh("edit", tag, "--draft=false", "--latest", "--title",
+               f"MicGlance {tag} · macOS and Windows", "--notes-file", str(path))
+    run("git", "push", "origin", "HEAD:refs/heads/main")
+    print(f"{URL}/releases/tag/{tag}")
+
+
+if __name__ == "__main__":
+    command, ref, directory = sys.argv[1:]
+    {"verify": verify, "publish": publish}[command](ref, Path(directory))

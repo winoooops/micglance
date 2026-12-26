@@ -1,0 +1,27 @@
+| Platform · 平台 | Download · 下载 | SHA-256 · 校验 |
+| --- | --- | --- |
+| macOS · Apple Silicon | **[MicGlance-{version}-macos-arm64.zip](https://github.com/winoooops/micglance/releases/download/{tag}/MicGlance-{version}-macos-arm64.zip)** | [Checksum](https://github.com/winoooops/micglance/releases/download/{tag}/MicGlance-{version}-macos-arm64.zip.sha256) |
+| Windows · x64 | **[MicGlance-{version}-win-x64.zip](https://github.com/winoooops/micglance/releases/download/{tag}/MicGlance-{version}-win-x64.zip)** | [Checksum](https://github.com/winoooops/micglance/releases/download/{tag}/MicGlance-{version}-win-x64.zip.sha256) |
+
+[English guide](https://github.com/winoooops/micglance/blob/main/README.md) · [简体中文指南](https://github.com/winoooops/micglance/blob/main/README.zh-CN.md)
+
+## Getting started
+
+- **macOS** · Extract the ZIP and move `MicGlance.app` to Applications. This Apple Silicon build has an ad hoc signature and has not been notarized. If macOS blocks it, see [Apple’s safety guidance](https://support.apple.com/en-us/102445).
+- **Windows** · Quit any older copy, extract the ZIP, and open `micglance-desktop.exe`. For an installed copy, run `./Install.ps1` in PowerShell. This build is unsigned. The panel requires WebView2.
+- **Both platforms** · Select a microphone, click **Preview** to try the banner or badge, and enable the border or sound feedback if desired. Close settings and press **F9** to toggle mute. On a Mac, try **Fn+F9** if your keyboard uses media keys. Some inputs lack a writable mute control.
+
+![MicGlance badges and banners for live, muted and offline microphones](https://raw.githubusercontent.com/winoooops/micglance/{tag}/screenshots/macos-indicators.png)
+
+## 快速上手
+
+- **macOS** · 解压后将 `MicGlance.app` 拖到“应用程序”文件夹。此 Apple 芯片版本使用临时签名，尚未经过 Apple 公证。如果系统阻止打开，请参阅 [Apple 的安全说明](https://support.apple.com/zh-cn/102445)。
+- **Windows** · 先退出旧版，解压后打开 `micglance-desktop.exe`。如需安装，请在 PowerShell 中运行 `./Install.ps1`。此版本尚未签名，设置面板需要 WebView2。
+- **通用** · 选择麦克风后，点击 **Preview（预览）** 查看横幅或状态标记，也可开启边框和提示音。关闭设置面板后按 **F9** 切换静音。Mac 用户还可以尝试 **Fn+F9**。部分设备不支持系统静音控制。
+
+## SHA-256
+
+```text
+{macos-arm64}  MicGlance-{version}-macos-arm64.zip
+{win-x64}  MicGlance-{version}-win-x64.zip
+```

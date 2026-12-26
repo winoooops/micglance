@@ -9,7 +9,7 @@
 | macOS · Apple 芯片（arm64） | **[下载 v0.0.3](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
 | Windows x64 | **[下载 v0.0.2](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.2) |
 
-v0.0.3 是首个 macOS 预览版，仅支持搭载 Apple 芯片的 Mac。Windows 用户请继续使用 v0.0.2。GitHub 自动生成的 `Source code` 压缩包只包含本仓库的文档和图片。
+在发布页的 **Assets** 中，搭载 Apple 芯片的 Mac 请选择文件名以 `-macos-arm64.zip` 结尾的压缩包，Windows x64 请选择以 `-win-x64.zip` 结尾的压缩包。GitHub 自动生成的 **Source code** 压缩包包含本公开仓库的文档、图片和发布脚本。
 
 > [!NOTE]
 > 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。

@@ -6,12 +6,12 @@ Use **F9** to mute or unmute your microphone while you play, stream, or join a c
 
 | Platform | Download | Verify | Release notes |
 | --- | --- | --- | --- |
-| macOS · Apple Silicon | **[v0.0.3 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip.sha256) | [v0.0.3](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
+| macOS · Apple Silicon (arm64) | **[v0.0.3 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip.sha256) | [v0.0.3](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
 | Windows · x64 | **[v0.0.2 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) | [v0.0.2](https://github.com/winoooops/micglance/releases/tag/v0.0.2) |
 
 [Set up on macOS](#macos) · [Set up on Windows](#windows) · [Verify a download](#verify-the-download)
 
-Download the ZIP for your platform. GitHub’s automatic source archives contain only the contents of this documentation repository.
+Under **Assets**, choose the ZIP ending in `-macos-arm64.zip` or `-win-x64.zip`. GitHub’s **Source code** archives contain the public repository files, including documentation and release scripts.
 
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
