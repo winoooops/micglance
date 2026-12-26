@@ -7,7 +7,7 @@ Use **F9** to mute or unmute your microphone while you play, stream, or join a c
 | Platform | Download | Verify | Release notes |
 | --- | --- | --- | --- |
 | macOS · Apple Silicon (arm64) | **[v0.0.3 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip.sha256) | [v0.0.3](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
-| Windows · x64 | **[v0.0.2 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) | [v0.0.2](https://github.com/winoooops/micglance/releases/tag/v0.0.2) |
+| Windows · x64 | **[v0.0.3 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-win-x64.zip.sha256) | [v0.0.3](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
 
 [Set up on macOS](#macos) · [Set up on Windows](#windows) · [Verify a download](#verify-the-download)
 
@@ -162,7 +162,7 @@ shasum -a 256 -c MicGlance-0.0.3-macos-arm64.zip.sha256
 **Windows** · In PowerShell, a match returns `True`.
 
 ```powershell
-$zip = 'MicGlance-0.0.2-win-x64.zip'
+$zip = 'MicGlance-0.0.3-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
