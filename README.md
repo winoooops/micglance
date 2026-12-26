@@ -2,11 +2,16 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Check your microphone at a glance while you play, stream, or join a call. Press a hotkey to toggle Windows microphone mute. Show the result on your main screen or a second monitor.
+Use **F9** to mute or unmute your microphone while you play, stream, or join a call. See the result in a banner, a corner badge, or a screen border. MicGlance stays in the macOS menu bar or the Windows system tray when you close settings.
 
-**[Download MicGlance v0.0.2 for Windows x64](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** · [SHA-256 checksum](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) · [Release notes](https://github.com/winoooops/micglance/releases/tag/v0.0.2)
+| Platform | Download | Verify | Release notes |
+| --- | --- | --- | --- |
+| macOS · Apple Silicon | **[v0.0.3 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.3/MicGlance-0.0.3-macos-arm64.zip.sha256) | [v0.0.3](https://github.com/winoooops/micglance/releases/tag/v0.0.3) |
+| Windows · x64 | **[v0.0.2 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.2/MicGlance-0.0.2-win-x64.zip.sha256) | [v0.0.2](https://github.com/winoooops/micglance/releases/tag/v0.0.2) |
 
-This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. The command line works on its own.
+[Set up on macOS](#macos) · [Set up on Windows](#windows) · [Verify a download](#verify-the-download)
+
+Download the ZIP for your platform. GitHub’s automatic source archives contain only the contents of this documentation repository.
 
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
@@ -23,12 +28,12 @@ This is an unsigned prototype. The settings panel uses Microsoft Edge WebView2. 
   </tr>
 </table>
 
-The **settings panel** is on the left. The demos on the right show the **Live badge** in the top-right corner and the **Mic muted banner** at the top center. The border follows the mic state and works independently of either indicator. The demos use simulated microphone states.
+The Windows **settings panel** is on the left. The demos on the right show the **Live badge** in the top-right corner and the **Mic muted banner** at the top center. The border follows the mic state and works independently of either indicator. The demos use simulated microphone states.
 
 <details>
-<summary>Compare the badge and banner for all three mic states</summary>
+<summary>See the macOS badge and banner for all three mic states</summary>
 
-![Badges on the left and banners on the right for live, muted, and disconnected microphones](screenshots/indicators.png)
+![Simulated mic states rendered on macOS, with badges on the left and banners on the right](screenshots/macos-indicators.png)
 
 The banner shows a waveform when live and six dots when muted. These are fixed status symbols. They do not measure your voice level.
 
@@ -36,20 +41,37 @@ The banner shows a waveform when live and six dots when muted. These are fixed s
 
 ## Get started
 
-1. Download the **Windows x64 ZIP** above and extract it. GitHub’s automatic source archives contain only the contents of this documentation repository.
+### macOS
+
+This preview is for **Apple Silicon** Macs. It was tested on macOS 26.5.2. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch, review [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
+
+1. Extract the **macOS ZIP**, move `MicGlance.app` to **Applications**, and open it.
+2. Follow the system default or select a microphone. Click **Preview** to try the banner without changing mute.
+3. Close settings with **Esc** and switch to another app. Press **F9** to toggle mute. If your keyboard uses F9 for media controls, try **Fn+F9**. To change the binding, click the key beside **Global shortcut** and press a new combination.
+4. Click the menu bar icon to reopen settings, toggle mute, preview effects, or quit. Turn **Sound feedback** on for distinct mute and unmute sounds.
+
+**Microphone compatibility** depends on the device. MicGlance needs a readable Core Audio mute control to display status and a writable one to toggle it. Some microphones lack this control. Choose another input or mute inside your calling app. MicGlance never turns the input volume down to simulate mute.
+
+### Windows
+
+The Windows x64 preview is unsigned. The panel requires Microsoft Edge WebView2. The CLI works independently.
+
+1. Download the **Windows x64 ZIP** above and extract it.
 2. Quit any older MicGlance tray instance, then open `micglance-desktop.exe`. Select your microphone or follow the Windows default.
 3. Click **Preview** to check the indicator without changing mute. On a fresh profile, the banner appears at the top center for 1.5 seconds.
 4. Press **F9** or click the tray icon to toggle mute. Click the key next to **Global shortcut** to record another key or chord. A keyboard, macro pad, or foot pedal that sends keystrokes can trigger it.
 
 Close the panel with **Esc** to keep MicGlance running in the tray. Right-click the tray icon to reopen settings or quit.
 
-| Indicator | Windows microphone state |
+### Read the indicators
+
+| Indicator | Microphone state |
 | --- | --- |
 | 🟢 Live | The selected input is unmuted. |
 | 🔴 Muted | The selected input is muted. |
 | 🟠 Offline / Disconnected | MicGlance cannot read the selected input. Check the connection or choose another device. |
 
-**Live** reports the Windows input state. A game or calling app may still use its own mute switch, push-to-talk key, input device, or voice threshold.
+**Live** reports the selected system input state. A game or calling app may still use its own mute switch, push-to-talk key, input device, or voice threshold.
 
 ## Choose what appears on screen
 
@@ -62,9 +84,25 @@ In **Display effects**, pick a monitor first. The picker is disabled when only o
 | Border only | Set **Status indicator** to **Off** and enable **Screen border**. |
 | Border and timed badge | Enable **Screen border**, choose **Badge**, and leave **Keep visible** off. The border stays when the badge expires. |
 
-**Only in games or fullscreen** limits the border to Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
+**Only in games or fullscreen** controls the border. On macOS it checks the foreground app’s game category or whether a window fills the display. On Windows it checks for Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
 
-## Control it from PowerShell
+## Use the macOS CLI
+
+The CLI ships inside the app. If you moved the app to Applications, run these commands in Terminal.
+
+```sh
+mic=/Applications/MicGlance.app/Contents/MacOS/micglance
+"$mic" status --json
+"$mic" devices
+"$mic" probe --json
+"$mic" panel
+"$mic" preview
+"$mic" effects --json
+```
+
+Use `"$mic" start` for a menu bar launch with no panel and `"$mic" quit` to stop it. The `mute`, `unmute`, and `toggle` commands change the selected system input even when the app is closed. Leave the menu bar app running for shortcuts, overlays, and sounds. Run `"$mic" --help` for all commands.
+
+## Use the Windows CLI
 
 Open PowerShell in the extracted folder. These commands work with the desktop app closed.
 
@@ -97,6 +135,12 @@ For a timed badge with an always-visible border, run the tray without opening th
 
 ## Install, update, or remove
 
+### On macOS
+
+Quit MicGlance from the menu bar before replacing the app in Applications. To remove it, quit and move the app to the Trash. Preferences stay in `~/Library/Application Support/MicGlance/preferences.json` unless you delete that file to reset them.
+
+### On Windows
+
 **Portable use** requires no installation. Keep the two executables together if you want to start the desktop app from the CLI.
 
 **Optional installation** — Run `.\Install.ps1` from the extracted folder in PowerShell. It copies the programs to `%LOCALAPPDATA%\Programs\MicGlance\bin` and creates a single Start menu shortcut that Raycast can discover. It leaves PATH and login startup unchanged.
@@ -107,7 +151,15 @@ For a timed badge with an always-visible border, run the tray without opening th
 
 ## Verify the download
 
-Download the ZIP and its checksum to the same folder. Run this in PowerShell there. A matching download returns `True`.
+Download the ZIP and its checksum to the same folder. Run the matching command in that folder before extracting the ZIP.
+
+**macOS** · In Terminal, look for `OK`.
+
+```sh
+shasum -a 256 -c MicGlance-0.0.3-macos-arm64.zip.sha256
+```
+
+**Windows** · In PowerShell, a match returns `True`.
 
 ```powershell
 $zip = 'MicGlance-0.0.2-win-x64.zip'
@@ -117,4 +169,4 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 
 ## Feedback
 
-Search [existing issues](https://github.com/winoooops/micglance/issues) before opening a new one. For a bug, include your Windows version, MicGlance version, and steps to reproduce. For a feature request, describe what you want to do and how the change would help. Remove device IDs and personal paths from logs or screenshots before posting.
+Search [existing issues](https://github.com/winoooops/micglance/issues) before opening a new one. For a bug, include your operating system, processor type, MicGlance version, and steps to reproduce. For a feature request, describe what you want to do and how the change would help. Remove device IDs and personal paths from logs or screenshots before posting.
