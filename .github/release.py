@@ -99,16 +99,19 @@ def publish(tag, folder):
     current = assets() if existing else {}
     # Re-runs must preserve already published downloads, even for non-reproducible
     # builds. Verify the original files and use their hashes in the release notes.
-    with tempfile.TemporaryDirectory() as tmp:
-        copy = Path(tmp)
-        for name in digests:
-            if name in current:
-                gh("download", tag, "--pattern", name, "--dir", tmp)
-            else:
-                (copy / name).write_bytes((folder / name).read_bytes())
-        digests = verify(tag, copy)
-        check(all(current[k] == "sha256:" + digests[k] for k in current.keys() & digests.keys()),
-              "An existing asset differs from its GitHub digest")
+    for name in digests:
+        path = folder / name
+        if name in current:
+            gh("download", tag, "--pattern", name, "--dir", str(folder), "--clobber")
+        elif name.endswith(".sha256"):
+            # Use LF for shasum on macOS. On retry the original ZIP may have
+            # been published before its checksum, so hash that exact file.
+            binary = name[:-7]
+            sha = hashlib.sha256((folder / binary).read_bytes()).hexdigest()
+            path.write_text(f"{sha}  {binary}\n")
+    digests = verify(tag, folder)
+    check(all(current[k] == "sha256:" + digests[k] for k in current.keys() & digests.keys()),
+          "An existing asset differs from its GitHub digest")
 
     for guide in GUIDES:
         path = Path(guide)
@@ -122,15 +125,18 @@ def publish(tag, folder):
         if not run("git", "ls-remote", "--tags", "origin", f"refs/tags/{tag}"):
             run("git", "tag", "-a", tag, "-m", f"MicGlance {tag} for macOS and Windows")
             run("git", "push", "origin", f"refs/tags/{tag}")
-        gh("create", tag, "--verify-tag", "--draft", "--title", f"MicGlance {tag}", "--notes", "")
-    missing = [str(folder / name) for name in digests if name not in current]
-    if missing:
-        gh("upload", tag, *missing)
+        gh("create", tag, "--verify-tag", "--draft", "--title", f"MicGlance {tag}", "--notes", f"Preparing {tag}")
+    for suffix in (".zip", ".sha256"):
+        missing = [str(folder / name) for name in digests if name.endswith(suffix) and name not in current]
+        if missing:
+            gh("upload", tag, *missing)
     uploaded = assets()
     for name, digest in digests.items():
         check(uploaded.get(name) == "sha256:" + digest, f"Upload verification failed for {name}")
     # Never change notes on an already-complete release during a retry.
-    if not existing or existing["isDraft"] or missing:
+    body = json.loads(gh("view", tag, "--json", "body"))["body"] or ""
+    if (not existing or existing["isDraft"] or any(name not in body for name in digests)
+            or any(sha not in body for name, sha in digests.items() if name.endswith(".zip"))):
         template = Path(".github/release-notes.md").read_text()
         notes = template.replace("{tag}", tag).replace("{version}", tag[1:])
         for platform in (MAC, WIN):
@@ -140,6 +146,8 @@ def publish(tag, folder):
             path.write_text(notes)
             gh("edit", tag, "--draft=false", "--latest", "--title",
                f"MicGlance {tag} · macOS and Windows", "--notes-file", str(path))
+    live = json.loads(gh("view", tag, "--json", "isDraft,isPrerelease"))
+    check(not live["isDraft"] and not live["isPrerelease"], "Release is not public and stable")
     run("git", "push", "origin", "HEAD:refs/heads/main")
     print(f"{URL}/releases/tag/{tag}")
 
