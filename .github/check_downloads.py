@@ -43,14 +43,20 @@ def exercise(cli, tag, root, passed):
     check(effects["saved"]["border"] and effects["saved"]["indicator"] == "off"
           and effects["visible"] is None and not effects["tray_running"], "Unexpected effects")
     passed("Saved effects distinguished from a running overlay")
-    if "mode" in defaults:
-        check(defaults["mode"] == "toggle", "Unexpected shortcut mode")
-        run("config", "set", "mode", "hold")
-        check(run("config", "get", "mode") == "hold", "Lost hold mode")
-        run("config", "set", "mode", "invalid", code=1)
-        check(run("config", "get", "mode") == "hold", "Invalid mode overwrote preferences")
-        run("config", "set", "mode", "toggle")
-        passed("Push-to-talk setting round trip and invalid-mode rejection")
+    if "hold_key" in defaults:
+        check(not defaults["hold_enabled"], "Hold shortcut should start disabled")
+        run("config", "set", "key", "F9")
+        run("config", "set", "enabled", "on")
+        run("config", "set", "hold-key", "Ctrl+T")
+        run("config", "set", "hold-enabled", "on")
+        run("config", "set", "hold-key", "F9", code=1)
+        run("config", "set", "key", "Control+T", code=1)
+        both = run("config")
+        check(both["key"] == "F9" and both["hold_key"] == "Ctrl+T"
+              and both["enabled"] and both["hold_enabled"], "Shortcut conflict changed preferences")
+        run("config", "set", "enabled", "off")
+        check(run("config", "get", "hold-enabled") is True, "Toggle switch disabled hold")
+        passed("Independent toggle and hold bindings, switches and conflict rejection")
     saved = run("config")
     for key, value in [("duration-ms", "99"), ("duration-ms", "60001"),
                        ("key", "Ctrl"), ("indicator", "unknown"), ("border", "maybe")]:
