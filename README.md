@@ -4,7 +4,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Use **F9** to mute or unmute your microphone while you play, stream, or join a call. See the result in a banner, a corner badge, or a screen border. MicGlance stays in the macOS menu bar or the Windows system tray when you close settings.
+Press **F9** to toggle mute, or enable **Hold to talk** to speak while you hold a shortcut. See your mic state in a banner, a corner badge or a screen border. MicGlance stays in the macOS menu bar or Windows system tray when you close settings.
 
 | Platform | Download | Verify | Release notes |
 | --- | --- | --- | --- |
@@ -18,25 +18,28 @@ Under **Assets**, choose the ZIP ending in `-macos-arm64.zip` or `-win-x64.zip`.
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
 
-## What the tests cover
+## Choose how to talk
 
-[View the Windows and macOS test runs](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). Each job downloads the latest public ZIPs, checks both SHA-256 files against the archives and GitHub’s asset digests, and verifies the contents, CPU architectures and links in both guides. It runs the packaged CLI on its native OS with temporary profiles. The run summary includes the version and hash.
+Starting with 0.0.4, **Toggle mute** and **Hold to talk** each have a shortcut and a switch. Upgrading keeps your toggle key. New profiles use **F9**. Hold to talk starts off so **Ctrl+T** stays available for browser tabs.
 
-The [test script](.github/check_downloads.py) checks saved shortcuts, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
+- **Use both** — Turn on **Hold to talk** and leave **Toggle mute** on. Hold **Ctrl+T** to speak. Releasing either key mutes the mic, even if it was already live.
+- **Speak only while holding** — Turn on **Hold to talk**, then turn off **Toggle mute**. MicGlance disables manual and CLI unmute in this mode.
+
+Click either key button and press a new combination to record it and enable that row. Use different shortcuts for the two actions. With hold enabled, MicGlance starts muted. Keep the tray or menu bar app running.
+
+| Both shortcuts | Hold to talk only |
+| --- | --- |
+| <img src="screenshots/settings.jpg" alt="Windows panel with F9 for toggle, Ctrl+T for hold to talk and a timed banner" width="360"> | <img src="screenshots/settings-hold.jpg" alt="Windows panel with only Ctrl+T enabled, a timed badge and a border for games or fullscreen" width="360"> |
+
+Other apps can also change the system mic state. Check mute again after a crash or a device reconnect.
 
 ## MicGlance in action
 
-<table>
-  <tr>
-    <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance settings with the microphone muted, F13 assigned and the badge set to 1.5 seconds" width="100%"></td>
-    <td width="62%">
-      <img src="screenshots/badge-live.png" alt="Green Live badge at the top right and a green border for an unmuted mic" width="100%"><br>
-      <img src="screenshots/banner-muted.png" alt="Red Muted banner at the top center and a red border for a muted mic" width="100%">
-    </td>
-  </tr>
-</table>
+These simulations show the green **Live badge** in the top-right corner and the red **Mic muted banner** at the top center. The border follows the mic state and can be used on its own.
 
-The Windows **settings panel** is on the left. The demos on the right show the **Live badge** in the top-right corner and the **Mic muted banner** at the top center. The border follows the mic state and works independently of either indicator. The demos use simulated microphone states.
+![Green Live badge and border for an unmuted input](screenshots/badge-live.png)
+
+![Red Mic muted banner and border for a muted input](screenshots/banner-muted.png)
 
 <details>
 <summary>See the macOS badge and banner for all three mic states</summary>
@@ -47,15 +50,21 @@ The banner shows a waveform when live and six dots when muted. These are fixed s
 
 </details>
 
+## What the tests cover
+
+[View the Windows and macOS test runs](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). Each job downloads the latest public ZIPs, checks both SHA-256 files against the archives and GitHub’s asset digests, and verifies the contents, CPU architectures and links in both guides. It runs the packaged CLI on its native OS with temporary profiles. The run summary includes the version and hash.
+
+The [test script](.github/check_downloads.py) checks independent shortcuts, duplicate binding rejection, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
+
 ## Get started
 
 ### macOS
 
-This preview is for **Apple Silicon** Macs. It was tested on macOS 26.5.2. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch, review [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
+This preview is for **Apple Silicon** Macs. The app has an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch, review [Apple’s guidance on opening apps safely](https://support.apple.com/en-us/102445).
 
 1. Extract the **macOS ZIP**, move `MicGlance.app` to **Applications**, and open it.
 2. Follow the system default or select a microphone. Click **Preview** to try the banner without changing mute.
-3. Close settings with **Esc** and switch to another app. Press **F9** to toggle mute. If your keyboard uses F9 for media controls, try **Fn+F9**. To change the binding, click the key beside **Global shortcut** and press a new combination.
+3. Close settings with **Esc** and switch to another app. Press **F9** to toggle mute. If your keyboard uses F9 for media controls, try **Fn+F9**. To change the binding, click the key beside **Toggle mute** and press a new combination.
 4. Click the menu bar icon to reopen settings, toggle mute, preview effects, or quit. Turn **Sound feedback** on for distinct mute and unmute sounds.
 
 **Microphone compatibility** depends on the device. MicGlance needs a readable Core Audio mute control to display status and a writable one to toggle it. Some microphones lack this control. Choose another input or mute inside your calling app. MicGlance never turns the input volume down to simulate mute.
@@ -67,7 +76,7 @@ The Windows x64 preview is unsigned. The panel requires Microsoft Edge WebView2.
 1. Download the **Windows x64 ZIP** above and extract it.
 2. Quit any older MicGlance tray instance, then open `micglance-desktop.exe`. Select your microphone or follow the Windows default.
 3. Click **Preview** to check the indicator without changing mute. On a fresh profile, the banner appears at the top center for 1.5 seconds.
-4. Press **F9** or click the tray icon to toggle mute. Click the key next to **Global shortcut** to record another key or chord. A keyboard, macro pad, or foot pedal that sends keystrokes can trigger it.
+4. Press **F9** or click the tray icon to toggle mute. Click the key next to **Toggle mute** to record another key or chord. A keyboard, macro pad, or foot pedal that sends keystrokes can trigger it.
 
 Close the panel with **Esc** to keep MicGlance running in the tray. Right-click the tray icon to reopen settings or quit.
 
@@ -108,6 +117,15 @@ mic=/Applications/MicGlance.app/Contents/MacOS/micglance
 "$mic" effects --json
 ```
 
+To enable hold to talk alongside your existing toggle key, run these commands.
+
+```sh
+"$mic" config set hold-key Ctrl+T
+"$mic" config set hold-enabled on
+```
+
+For hold-only mode, run `"$mic" config set enabled off`. Use `on` to restore the toggle key.
+
 Use `"$mic" start` for a menu bar launch with no panel and `"$mic" quit` to stop it. The `mute`, `unmute`, and `toggle` commands change the selected system input even when the app is closed. Leave the menu bar app running for shortcuts, overlays, and sounds. Run `"$mic" --help` for all commands.
 
 ## Use the Windows CLI
@@ -123,6 +141,15 @@ Open PowerShell in the extracted folder. These commands work with the desktop ap
 .\micglance.exe displays
 .\micglance.exe status --json
 ```
+
+To enable hold to talk alongside your existing toggle key, run these commands.
+
+```powershell
+.\micglance.exe config set hold-key Ctrl+T
+.\micglance.exe config set hold-enabled on
+```
+
+For hold-only mode, run `.\micglance.exe config set enabled off`. Use `on` to restore the toggle key.
 
 For a timed badge with an always-visible border, run the tray without opening the panel.
 

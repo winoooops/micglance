@@ -4,7 +4,7 @@
 
 [English](README.md) · 简体中文
 
-打游戏、直播或开会时，按一下快捷键就能切换麦克风的静音状态。MicGlance 常驻 macOS 菜单栏或 Windows 系统托盘，还能在主屏或副屏上显示状态标记、横幅和屏幕边框。
+按 **F9** 切换麦克风静音，或启用 **Hold to talk（按住说话）**，按住快捷键时开麦，松开即静音。关掉设置面板后，MicGlance 仍会在 macOS 菜单栏或 Windows 系统托盘运行。可在主屏或副屏上用横幅、角标或边框查看麦克风状态。
 
 | 平台 | 下载 | 校验与说明 |
 | --- | --- | --- |
@@ -16,25 +16,28 @@
 > [!NOTE]
 > 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。
 
-## 自动化测试覆盖范围
+## 选择说话方式
 
-[查看 Windows 和 macOS 的测试记录](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)。每个任务都会下载最新公开版本的两个 ZIP，核对 SHA-256 校验文件、压缩包和 GitHub 记录的摘要，检查文件清单、处理器架构及中英文下载链接，然后在对应系统上用临时配置运行包内的命令行程序。测试摘要包含版本号和文件哈希。
+从 0.0.4 起，**Toggle mute（切换静音）** 和 **Hold to talk（按住说话）** 各有一个快捷键和开关。升级会保留原来的切换键，新配置默认使用 **F9**。按住说话默认关闭，以免占用浏览器新建标签页的 **Ctrl+T**。
 
-[测试脚本](.github/check_downloads.py)会检查快捷键、角标和边框设置能否保存，并验证计时范围、配置隔离和错误处理。测试不会操作麦克风。通过测试并不能证明真实通话或游戏内显示正常，也不代表获得反作弊系统认证。
+- **两种方式都用**　打开 **Hold to talk**，保留 **Toggle mute**。按住 **Ctrl+T** 说话。松开 Ctrl 或 T 都会静音，即使按下前已经开麦。
+- **只在按住时开麦**　打开 **Hold to talk**，再关闭 **Toggle mute**。MicGlance 会禁用手动开麦和命令行取消静音。
 
-## 界面与效果预览
+点击对应行的按键按钮，按下新组合键即可录入并启用这一行。两个快捷键不能相同。开启按住说话后，MicGlance 启动时会将麦克风静音。请保持托盘或菜单栏程序运行。
 
-<table>
-  <tr>
-    <td width="38%"><img src="screenshots/settings.jpg" alt="MicGlance 设置面板，麦克风已静音，快捷键为 F13，状态标记显示 1.5 秒" width="100%"></td>
-    <td width="62%">
-      <img src="screenshots/badge-live.png" alt="右上角的绿色 Live 标记和绿色边框，表示麦克风未静音" width="100%"><br>
-      <img src="screenshots/banner-muted.png" alt="顶部中央的红色 Muted 横幅和红色边框，表示麦克风已静音" width="100%">
-    </td>
-  </tr>
-</table>
+| 同时使用两个快捷键 | 仅按住说话 |
+| --- | --- |
+| <img src="screenshots/settings.jpg" alt="Windows 设置面板，F9 切换静音，Ctrl+T 按住说话，使用横幅提示" width="360"> | <img src="screenshots/settings-hold.jpg" alt="Windows 设置面板，仅启用 Ctrl+T 按住说话，开启角标和游戏或全屏边框" width="360"> |
 
-上图展示了 Windows 版的**设置面板**和两种模拟状态。未静音时，右上角显示绿色 **Live 标记**。静音时，顶部中央显示带有红色静音图标的 **Mic muted 横幅**。**屏幕边框**会随状态变色，可以单独使用，也可以搭配标记或横幅。
+其他应用也可以更改系统麦克风状态。如果 MicGlance 意外退出或麦克风断开后重新连接，请再次确认静音状态。
+
+## 屏幕提示效果
+
+以下模拟画面展示了右上角的绿色 **Live 角标**和顶部中央的红色 **Mic muted 横幅**。屏幕边框随麦克风状态变色，也能单独开启。
+
+![绿色 Live 角标及屏幕边框，表示未静音](screenshots/badge-live.png)
+
+![红色 Mic muted 横幅及屏幕边框，表示已静音](screenshots/banner-muted.png)
 
 <details>
 <summary>查看 macOS 版在三种模拟状态下的标记和横幅</summary>
@@ -45,6 +48,12 @@
 
 </details>
 
+## 自动化测试覆盖范围
+
+[查看 Windows 和 macOS 的测试记录](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)。每个任务都会下载最新公开版本的两个 ZIP，核对 SHA-256 校验文件、压缩包和 GitHub 记录的摘要，检查文件清单、处理器架构及中英文下载链接，然后在对应系统上用临时配置运行包内的命令行程序。测试摘要包含版本号和文件哈希。
+
+[测试脚本](.github/check_downloads.py)会检查两个快捷键能否独立设置、重复组合键能否被拒绝，以及角标和边框设置能否保存，并验证计时范围、配置隔离和错误处理。测试不会操作麦克风。通过测试并不能证明真实通话或游戏内显示正常，也不代表获得反作弊系统认证。
+
 ## 快速上手
 
 ### macOS
@@ -53,7 +62,7 @@
 
 1. 下载并解压 macOS 版 ZIP，将 `MicGlance.app` 拖到“应用程序”文件夹，双击打开设置面板。
 2. 选择麦克风，或保留系统默认输入设备。点击 **Preview（预览）** 查看效果。默认横幅会显示 1.5 秒，预览不会改变静音状态。
-3. 按 **F9** 切换静音。如果 F9 默认控制媒体播放，请按 **Fn + F9**。若快捷键冲突，点击 **Global shortcut（全局快捷键）** 旁的按键按钮，录入其他组合键。开启 **Sound feedback（提示音）** 后，静音和取消静音时会播放不同的声音。
+3. 按 **F9** 切换静音。如果 F9 默认控制媒体播放，请按 **Fn + F9**。若快捷键冲突，点击 **Toggle mute（切换静音）** 旁的按键按钮，录入其他组合键。开启 **Sound feedback（提示音）** 后，静音和取消静音时会播放不同的声音。
 4. 按 **Esc** 或关闭面板，快捷键仍然有效。点击菜单栏图标可重新打开设置、切换静音、预览效果或退出程序。
 
 要切换静音，麦克风必须通过 Core Audio 提供可写的设备静音控制。部分设备只允许读取状态，另一些设备没有此项控制。遇到这种情况，可换用其他输入设备或在通话软件中静音。MicGlance 不会把输入音量调到零。手动选定的设备断开后，程序会保留原选择，等待设备重新连接。
@@ -65,7 +74,7 @@ Windows 预览版尚未进行代码签名。设置面板需要 Microsoft Edge We
 1. 点击上方的 **Windows x64 下载链接**，解压 ZIP 文件。
 2. 如果有旧版 MicGlance 在托盘中运行，请先退出。双击 `micglance-desktop.exe`，选择要控制的麦克风，或使用 Windows 默认输入设备。
 3. 点击 **Preview（预览）** 查看效果，预览不会改变静音状态。首次使用默认配置时，屏幕顶部中央会显示 1.5 秒的横幅。
-4. 按 **F9** 或单击托盘图标切换静音。点击 **Global shortcut（全局快捷键）** 旁的按键按钮即可录入新按键或组合键。普通键盘、可编程小键盘以及能发送键盘按键的脚踏板都可以使用。
+4. 按 **F9** 或单击托盘图标切换静音。点击 **Toggle mute（切换静音）** 旁的按键按钮即可录入新按键或组合键。普通键盘、可编程小键盘以及能发送键盘按键的脚踏板都可以使用。
 
 按 **Esc** 收起面板后，MicGlance 会留在系统托盘中。右键单击托盘图标，可以重新打开设置或退出程序。
 
@@ -106,6 +115,15 @@ cli="/Applications/MicGlance.app/Contents/MacOS/micglance"
 "$cli" displays
 ```
 
+要保留切换键并启用按住说话，可运行以下命令。
+
+```sh
+"$cli" config set hold-key Ctrl+T
+"$cli" config set hold-enabled on
+```
+
+只想按住说话时，运行 `"$cli" config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
+
 在同一个终端窗口中，按需运行下列命令。
 
 | 命令 | 用途 |
@@ -130,6 +148,15 @@ cli="/Applications/MicGlance.app/Contents/MacOS/micglance"
 ```
 
 以上命令依次用于查看状态、静音、取消静音、切换静音、列出麦克风、列出显示器和以 JSON 格式查看状态。
+
+要保留切换键并启用按住说话，可运行以下命令。
+
+```powershell
+.\micglance.exe config set hold-key Ctrl+T
+.\micglance.exe config set hold-enabled on
+```
+
+只想按住说话时，运行 `.\micglance.exe config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
 
 要让边框常驻，并在切换静音时短暂显示右上角标记，可以用以下命令启动托盘程序并完成设置，无需打开面板。
 
