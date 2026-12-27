@@ -1,5 +1,7 @@
 # MicGlance
 
+[![已发布安装包测试](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml/badge.svg?branch=main)](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)
+
 [English](README.md) · 简体中文
 
 打游戏、直播或开会时，按一下快捷键就能切换麦克风的静音状态。MicGlance 常驻 macOS 菜单栏或 Windows 系统托盘，还能在主屏或副屏上显示状态标记、横幅和屏幕边框。
@@ -13,6 +15,12 @@
 
 > [!NOTE]
 > 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。
+
+## 自动化测试覆盖范围
+
+[查看 Windows 和 macOS 的测试记录](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)。每个任务都会下载最新公开版本的两个 ZIP，核对 SHA-256 校验文件、压缩包和 GitHub 记录的摘要，检查文件清单、处理器架构及中英文下载链接，然后在对应系统上用临时配置运行包内的命令行程序。测试摘要包含版本号和文件哈希。
+
+[测试脚本](.github/check_downloads.py)会检查快捷键、角标和边框设置能否保存，并验证计时范围、配置隔离和错误处理。测试不会操作麦克风。通过测试并不能证明真实通话或游戏内显示正常，也不代表获得反作弊系统认证。
 
 ## 界面与效果预览
 

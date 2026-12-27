@@ -1,5 +1,7 @@
 # MicGlance
 
+[![Test published downloads](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml/badge.svg?branch=main)](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)
+
 English · [简体中文](README.zh-CN.md)
 
 Use **F9** to mute or unmute your microphone while you play, stream, or join a call. See the result in a banner, a corner badge, or a screen border. MicGlance stays in the macOS menu bar or the Windows system tray when you close settings.
@@ -15,6 +17,12 @@ Under **Assets**, choose the ZIP ending in `-macos-arm64.zip` or `-win-x64.zip`.
 
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
+
+## What the tests cover
+
+[View the Windows and macOS test runs](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). Each job downloads the latest public ZIPs, checks both SHA-256 files against the archives and GitHub’s asset digests, and verifies the contents, CPU architectures and links in both guides. It runs the packaged CLI on its native OS with temporary profiles. The run summary includes the version and hash.
+
+The [test script](.github/check_downloads.py) checks saved shortcuts, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
 
 ## MicGlance in action
 

@@ -1,0 +1,43 @@
+name: Test published downloads
+on:
+  push:
+    branches: [main]
+    paths: ['.github/check_downloads.py', '.github/release.py', '.github/workflows/check-downloads.yml', 'README*.md']
+  workflow_run:
+    workflows: ['Publish desktop packages']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Fetch the latest public release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir downloads
+          gh release view --json tagName,assets > release.json
+          tag=$(python -c 'import json; print(json.load(open("release.json"))["tagName"])')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$tag" --dir downloads --pattern 'MicGlance-*'
+      - name: Verify both archives and exercise the native CLI
+        run: python .github/check_downloads.py release.json downloads
