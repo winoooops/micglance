@@ -17,7 +17,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, macos-15]
+        # Release builds cover macOS 15. Exercise the same public arm64 ZIP
+        # on macOS 26, independently of the older runner queue.
+        os: [windows-2025, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
