@@ -111,6 +111,17 @@ In **Display effects**, pick a monitor first. The picker is disabled when only o
 
 **Only in games or fullscreen** controls the border. On macOS it checks the foreground app’s game category or whether a window fills the display. On Windows it checks for Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
 
+## Run micglance from any folder
+
+Starting with 0.0.6, set up the command once per account.
+
+- **Windows** · Run `.\Install.ps1` in the extracted folder. The installer adds the installed bin folder to your user PATH. Use `-NoPath` to skip this step or `-RemoveFromPath` to remove the entry without deleting the app. Restart already-open terminals.
+- **macOS** · Move the app to Applications, then run `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli` once. This appends a line marked `# MicGlance PATH` to your zsh startup file. Open a new terminal. Remove the marked line to undo. For other shells, add the app’s `Contents/MacOS` directory to PATH in the shell’s startup file.
+
+Check with `micglance --version`, then try `micglance status` or `micglance --help`. Neither platform requires administrator access.
+
+You can now use `micglance` in place of `"$mic"` or `.\micglance.exe` in the portable examples below.
+
 ## Change the language from the CLI
 
 Use `micglance config set language ja` to select Japanese and `micglance config get language` to check your choice. Accepted values are `system`, `en`, `ja`, `zh-CN` and `zh-TW`. The commands and JSON keys stay the same in every language. Switch to **System** before downgrading to 0.0.4 so the older app can read your preferences.
@@ -184,17 +195,17 @@ For a timed badge with an always-visible border, run the tray without opening th
 
 ### On macOS
 
-Quit MicGlance from the menu bar before replacing the app in Applications. To remove it, quit and move the app to the Trash. Preferences stay in `~/Library/Application Support/MicGlance/preferences.json` unless you delete that file to reset them.
+Quit MicGlance from the menu bar before replacing the app in Applications. To remove it, quit and move the app to the Trash. If you enabled the global command, delete the line marked `# MicGlance PATH` from your zsh startup file. Preferences stay in `~/Library/Application Support/MicGlance/preferences.json` unless you delete that file to reset them.
 
 ### On Windows
 
 **Portable use** requires no installation. Keep the two executables together if you want to start the desktop app from the CLI.
 
-**Optional installation** — Run `.\Install.ps1` from the extracted folder in PowerShell. It copies the programs to `%LOCALAPPDATA%\Programs\MicGlance\bin` and creates a single Start menu shortcut that Raycast can discover. It leaves PATH and login startup unchanged.
+**Optional installation** — Run `.\Install.ps1` from the extracted folder in PowerShell. It copies the programs to `%LOCALAPPDATA%\Programs\MicGlance\bin` and creates a single Start menu shortcut that Raycast can discover. It adds the bin folder to your user PATH by default and leaves login startup unchanged. Run the installer again after upgrading.
 
 **Update** — Quit the tray, extract the new ZIP, and run the installer again or replace the portable files. Preferences stay in `%LOCALAPPDATA%\MicGlance5\preferences.json` for compatibility with earlier builds.
 
-**Remove** — Quit the tray, delete the two MicGlance executables from the portable or installed folder, and remove the MicGlance Start menu shortcut if installed. Delete the preferences file only if you want to reset your settings.
+**Remove** — If installed, run `.\Install.ps1 -RemoveFromPath` in the extracted folder first. Quit the tray, delete the two MicGlance executables from the portable or installed folder, and remove the MicGlance Start menu shortcut if installed. Delete the preferences file only if you want to reset your settings.
 
 ## Verify the download
 

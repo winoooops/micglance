@@ -5,6 +5,10 @@
 
 [English guide](https://github.com/winoooops/micglance/blob/main/README.md) · [简体中文指南](https://github.com/winoooops/micglance/blob/main/README.zh-CN.md)
 
+## Run `micglance` from any folder
+
+On Windows, run `.\Install.ps1` in the extracted folder to update your user PATH. On macOS, move the app to Applications and run `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli` to add it to your zsh startup file. Open a new terminal and try `micglance status` or `micglance --help`.
+
 ## Getting started
 
 Use the globe menu in the upper-right corner to switch between **English**, **日本語**, **简体中文** and **繁體中文**, or leave **System** selected to follow your computer. The change applies immediately to settings, the tray or menu bar, badges and banners.
@@ -14,6 +18,10 @@ Use the globe menu in the upper-right corner to switch between **English**, **�
 - **Both platforms** · Select a microphone, click **Preview** to try the banner or badge, and enable the border or sound feedback if desired. Close settings and press **F9** to toggle mute. On a Mac, try **Fn+F9** if your keyboard uses media keys. Some inputs lack a writable mute control.
 
 ![MicGlance badges and banners for live, muted and offline microphones](https://raw.githubusercontent.com/winoooops/micglance/{tag}/screenshots/macos-indicators.png)
+
+## 在任意目录运行 `micglance`
+
+Windows 用户在解压目录运行 `.\Install.ps1` 即可更新用户 PATH。macOS 用户将应用移到“应用程序”后，运行 `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli` 写入 zsh 启动文件。打开新终端，运行 `micglance status` 查看状态，或用 `micglance --help` 查看帮助。
 
 ## 快速上手
 
