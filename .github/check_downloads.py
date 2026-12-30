@@ -60,12 +60,12 @@ def exercise(cli, tag, root, passed):
     if "language" in defaults:
         check(defaults["language"] == "system", "New profiles should follow the system language")
         original = run("config")
-        for language in ("zh-CN", "en", "system"):
+        for language in ("en", "ja", "zh-CN", "zh-TW", "system"):
             run("config", "set", "language", language)
             run("config", "set", "language", "invalid", code=1)
             check(run("config") == {**original, "language": language},
                   "Language change did not persist or affected other preferences")
-        passed("Interface language, system default and invalid locale rejection")
+        passed("English, Japanese, Simplified and Traditional Chinese, system default and invalid locale rejection")
     saved = run("config")
     for key, value in [("duration-ms", "99"), ("duration-ms", "60001"),
                        ("key", "Ctrl"), ("indicator", "unknown"), ("border", "maybe")]:

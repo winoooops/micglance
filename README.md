@@ -18,18 +18,24 @@ Under **Assets**, choose the ZIP ending in `-macos-arm64.zip` or `-win-x64.zip`.
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
 
+## Choose your language
+
+MicGlance follows your system language on startup. Open the **globe menu** at the top right to choose **English**, **日本語**, **简体中文** or **繁體中文**. The panel, tray or menu bar, badges and banners update immediately. Choose **System** to follow your computer again. Unsupported languages fall back to English.
+
+| Timed banner | Language menu, badge and game border |
+| --- | --- |
+| <img src="screenshots/settings.jpg" alt="English settings with a 1.5-second banner and the border off" width="360"> | <img src="screenshots/languages.jpg" alt="Open language menu with System and four languages, a three-second badge and a border for games or fullscreen" width="360"> |
+
+These Windows examples use a custom **F10** shortcut. The default is **F9**.
+
 ## Choose how to talk
 
-Starting with 0.0.4, **Toggle mute** and **Hold to talk** each have a shortcut and a switch. Upgrading keeps your toggle key. New profiles use **F9**. Hold to talk starts off so **Ctrl+T** stays available for browser tabs.
+**Toggle mute** and **Hold to talk** each have a shortcut and a switch. Upgrading keeps your toggle key. New profiles use **F9**. Hold to talk starts off so **Ctrl+T** stays available for browser tabs.
 
 - **Use both** — Turn on **Hold to talk** and leave **Toggle mute** on. Hold **Ctrl+T** to speak. Releasing either key mutes the mic, even if it was already live.
 - **Speak only while holding** — Turn on **Hold to talk**, then turn off **Toggle mute**. MicGlance disables manual and CLI unmute in this mode.
 
 Click either key button and press a new combination to record it and enable that row. Use different shortcuts for the two actions. With hold enabled, MicGlance starts muted. Keep the tray or menu bar app running.
-
-| Both shortcuts | Hold to talk only |
-| --- | --- |
-| <img src="screenshots/settings.jpg" alt="Windows panel with F9 for toggle, Ctrl+T for hold to talk and a timed banner" width="360"> | <img src="screenshots/settings-hold.jpg" alt="Windows panel with only Ctrl+T enabled, a timed badge and a border for games or fullscreen" width="360"> |
 
 Other apps can also change the system mic state. Check mute again after a crash or a device reconnect.
 
@@ -42,9 +48,11 @@ These simulations show the green **Live badge** in the top-right corner and the 
 ![Red Mic muted banner and border for a muted input](screenshots/banner-muted.png)
 
 <details>
-<summary>See the macOS badge and banner for all three mic states</summary>
+<summary>Compare badges and banners for all three mic states</summary>
 
 ![Simulated mic states rendered on macOS, with badges on the left and banners on the right](screenshots/macos-indicators.png)
+
+[Compare the Windows badges and banners](screenshots/indicators.png)
 
 The banner shows a waveform when live and six dots when muted. These are fixed status symbols. They do not measure your voice level.
 
@@ -54,7 +62,7 @@ The banner shows a waveform when live and six dots when muted. These are fixed s
 
 [View the Windows and macOS test runs](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). Each job downloads the latest public ZIPs, checks both SHA-256 files against the archives and GitHub’s asset digests, and verifies the contents, CPU architectures and links in both guides. It runs the packaged CLI on its native OS with temporary profiles. The run summary includes the version and hash.
 
-The [test script](.github/check_downloads.py) checks independent shortcuts, duplicate binding rejection, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
+The [test script](.github/check_downloads.py) checks language preferences, independent shortcuts, duplicate binding rejection, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
 
 ## Get started
 
@@ -102,6 +110,10 @@ In **Display effects**, pick a monitor first. The picker is disabled when only o
 | Border and timed badge | Enable **Screen border**, choose **Badge**, and leave **Keep visible** off. The border stays when the badge expires. |
 
 **Only in games or fullscreen** controls the border. On macOS it checks the foreground app’s game category or whether a window fills the display. On Windows it checks for Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
+
+## Change the language from the CLI
+
+Use `micglance config set language ja` to select Japanese and `micglance config get language` to check your choice. Accepted values are `system`, `en`, `ja`, `zh-CN` and `zh-TW`. The commands and JSON keys stay the same in every language. Switch to **System** before downgrading to 0.0.4 so the older app can read your preferences.
 
 ## Use the macOS CLI
 
