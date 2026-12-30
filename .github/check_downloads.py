@@ -25,6 +25,13 @@ def exercise(cli, tag, root, passed):
     out = subprocess.check_output([cli, "--version"], timeout=10, text=True)
     check(out.strip() == f"micglance {tag[1:]}", "CLI version mismatch")
     passed("Packaged CLI version")
+    if version(tag) >= (0, 0, 7):
+        run("interactive", code=1)
+        result = subprocess.run([cli, "interactive"], stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=10, env={**os.environ, "MICGLANCE_HOME": str(root / "test")})
+        check(result.returncode == 1 and not result.stdout and b"terminal" in result.stderr,
+              "Interactive command should reject redirected I/O")
+        passed("Interactive mode rejects redirected I/O and JSON without starting a session")
     defaults = run("config")
     check(defaults["key"] == "F9" and defaults["indicator"] == "banner"
           and defaults["duration_ms"] == 1500 and not defaults["border"], "Unexpected defaults")

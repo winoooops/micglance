@@ -109,6 +109,26 @@ Windows 预览版尚未进行代码签名。设置面板需要 Microsoft Edge We
 
 **仅在游戏或全屏时显示** 只限制屏幕边框。macOS 版根据前台应用的游戏分类或窗口是否覆盖整块屏幕来判断，可能漏掉部分游戏。Windows 版识别 Apex Legends 或前台全屏窗口。希望在桌面上也看到边框时，请关闭此选项。全屏应用可能会遮住提示，可以尝试无边框窗口模式。
 
+## 终端交互模式
+
+使用 0.0.7 或更高版本，完成下方的一次性设置后，在终端运行以下命令。
+
+```sh
+micglance interactive
+```
+
+无需打开设置面板，即可查看实时麦克风状态、当前输入设备和快捷键。可在终端内切换设备、显示器、角标或横幅，设置时长、边框、提示音和界面语言。仅按住说话模式仍会阻止手动开麦。
+
+| 按键 | 操作 |
+| --- | --- |
+| **空格** | 切换所选系统麦克风的实际静音状态 |
+| **↑ ↓** / **← →** | 上下选择设置，左右预选新值 |
+| **Enter** / **Esc** | 保存或取消编辑 |
+| **P** / **S** | 预览屏幕提示或启动桌面端 |
+| **Q** | 退出交互界面，保留正在运行的桌面端 |
+
+建议终端至少为 42 列、16 行。脚本请使用 `micglance status --json`。交互模式需要终端，不接受管道或 `--json`。
+
 ## 在任意目录运行 micglance
 
 从 0.0.6 起，只需设置一次，即可在任意目录直接运行命令。
@@ -122,79 +142,46 @@ Windows 预览版尚未进行代码签名。设置面板需要 Microsoft Edge We
 
 用 `micglance config set language zh-CN` 切换到简体中文，用 `micglance config get language` 查看当前选择。可选值为 `system`（跟随系统）、`en`（英文）、`ja`（日语）、`zh-CN`（简体中文）和 `zh-TW`（繁体中文）。切换界面语言不会改变命令或 JSON 字段名。回退到 0.0.4 前，请先选回 **跟随系统**，以便旧版读取配置。
 
-设置完成后，以下示例中的 `"$cli"` 和 `.\micglance.exe` 都可以直接写成 `micglance`。
+**便携使用**　如果没有配置 PATH，请将下方示例中的 `micglance` 替换为 Windows 解压目录中的 `.\micglance.exe`，或 macOS 上的 `/Applications/MicGlance.app/Contents/MacOS/micglance`。
 
-### macOS 终端
-
-命令行工具随 App 一起提供。将 App 放入“应用程序”文件夹后，在“终端”中运行以下命令即可查看麦克风和显示器信息。
-
-```sh
-cli="/Applications/MicGlance.app/Contents/MacOS/micglance"
-"$cli" status --json
-"$cli" devices
-"$cli" probe --json
-"$cli" displays
-```
-
-要保留切换键并启用按住说话，可运行以下命令。
-
-```sh
-"$cli" config set hold-key Ctrl+T
-"$cli" config set hold-enabled on
-```
-
-只想按住说话时，运行 `"$cli" config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
-
-在同一个终端窗口中，按需运行下列命令。
+### Windows 和 macOS 常用命令
 
 | 命令 | 用途 |
 | --- | --- |
-| `"$cli" mute`、`"$cli" unmute`、`"$cli" toggle` | 静音、取消静音或切换静音。即使已退出菜单栏程序，也会改变系统输入设备的状态。 |
-| `"$cli" start`、`"$cli" panel` | 在后台启动菜单栏程序，或打开设置面板。 |
-| `"$cli" preview`、`"$cli" effects --json` | 预览效果，或查看保存的设置和当前可见的提示。 |
-| `"$cli" quit`、`"$cli" --help` | 退出菜单栏程序，或查看全部命令。 |
-
-### Windows PowerShell
-
-在解压目录中打开 PowerShell。即使桌面程序已退出，也可以使用以下命令。
-
-```powershell
-.\micglance.exe status
-.\micglance.exe mute
-.\micglance.exe unmute
-.\micglance.exe toggle
-.\micglance.exe devices
-.\micglance.exe displays
-.\micglance.exe status --json
-```
-
-以上命令依次用于查看状态、静音、取消静音、切换静音、列出麦克风、列出显示器和以 JSON 格式查看状态。
+| `micglance` 或 `micglance status` | 查看当前麦克风的静音状态。 |
+| `micglance interactive` | 打开终端交互界面。 |
+| `micglance devices`、`micglance displays` | 列出麦克风或显示器及其 ID。 |
+| `micglance probe --json` | 查看 macOS 输入设备支持的控制功能。 |
+| `micglance mute`、`micglance unmute`、`micglance toggle` | 静音、取消静音或切换静音。即使桌面端已退出，也会改变系统输入设备的状态。 |
+| `micglance start`、`micglance panel` | 在后台启动桌面端，或打开设置面板。 |
+| `micglance preview`、`micglance effects --json` | 预览效果，或查看保存的设置和当前可见的提示。 |
+| `micglance quit`、`micglance --help` | 退出桌面端，或查看全部命令。 |
 
 要保留切换键并启用按住说话，可运行以下命令。
 
 ```powershell
-.\micglance.exe config set hold-key Ctrl+T
-.\micglance.exe config set hold-enabled on
+micglance config set hold-key Ctrl+T
+micglance config set hold-enabled on
 ```
 
-只想按住说话时，运行 `.\micglance.exe config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
+只想按住说话时，运行 `micglance config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
 
 要让边框常驻，并在切换静音时短暂显示右上角标记，可以用以下命令启动托盘程序并完成设置，无需打开面板。
 
 ```powershell
-.\micglance.exe start
-.\micglance.exe config set indicator badge
-.\micglance.exe config set duration-ms 1500
-.\micglance.exe config set persistent off
-.\micglance.exe config set border on
-.\micglance.exe config set games off
-.\micglance.exe preview
-.\micglance.exe effects
+micglance start
+micglance config set indicator badge
+micglance config set duration-ms 1500
+micglance config set persistent off
+micglance config set border on
+micglance config set games off
+micglance preview
+micglance effects
 ```
 
-- **保存了设置，屏幕却没有变化？** 运行 `.\micglance.exe effects`，检查正在运行的托盘版本、已保存的设置和当前可见的提示。屏幕效果、全局快捷键和提示音都需要托盘程序运行。预览会临时忽略游戏限制。
-- 运行 `.\micglance.exe panel` 打开设置，`.\micglance.exe quit` 退出托盘程序，`.\micglance.exe --help` 查看全部命令。
-- 编写脚本时可添加 `--json`。退出码 `0` 表示成功，`1` 表示操作失败，`2` 表示参数有误。错误信息写入标准错误流。
+- **保存了设置，屏幕却没有变化？** 运行 `micglance effects`，检查正在运行的托盘版本、已保存的设置和当前可见的提示。屏幕效果、全局快捷键和提示音都需要托盘程序运行。预览会临时忽略游戏限制。
+- 运行 `micglance panel` 打开设置，`micglance quit` 退出托盘程序，`micglance --help` 查看全部命令。
+- 编写脚本时，非交互命令可添加 `--json`。退出码 `0` 表示成功，`1` 表示操作失败，`2` 表示参数有误。错误信息写入标准错误流。
 
 ## 安装、更新与卸载
 

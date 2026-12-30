@@ -5,6 +5,10 @@
 
 [English guide](https://github.com/winoooops/micglance/blob/main/README.md) · [简体中文指南](https://github.com/winoooops/micglance/blob/main/README.zh-CN.md)
 
+## Interactive terminal
+
+Run `micglance interactive` to see live microphone status. **Space** toggles mute. Use the arrow keys to select a setting and value, **Enter** to save or **Esc** to cancel. Press **P** to preview effects or **Q** to leave. Use `micglance status --json` for scripts.
+
 ## Run `micglance` from any folder
 
 On Windows, run `.\Install.ps1` in the extracted folder to update your user PATH. On macOS, move the app to Applications and run `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli` to add it to your zsh startup file. Open a new terminal and try `micglance status` or `micglance --help`.
@@ -18,6 +22,10 @@ Use the globe menu in the upper-right corner to switch between **English**, **�
 - **Both platforms** · Select a microphone, click **Preview** to try the banner or badge, and enable the border or sound feedback if desired. Close settings and press **F9** to toggle mute. On a Mac, try **Fn+F9** if your keyboard uses media keys. Some inputs lack a writable mute control.
 
 ![MicGlance badges and banners for live, muted and offline microphones](https://raw.githubusercontent.com/winoooops/micglance/{tag}/screenshots/macos-indicators.png)
+
+## 终端交互模式
+
+运行 `micglance interactive` 查看麦克风实时状态。**空格** 切换静音，方向键选择设置和新值，**Enter** 保存，**Esc** 取消。按 **P** 预览效果，按 **Q** 退出。脚本可继续使用 `micglance status --json`。
 
 ## 在任意目录运行 `micglance`
 

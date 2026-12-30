@@ -111,6 +111,26 @@ In **Display effects**, pick a monitor first. The picker is disabled when only o
 
 **Only in games or fullscreen** controls the border. On macOS it checks the foreground app’s game category or whether a window fills the display. On Windows it checks for Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
 
+## Interactive terminal
+
+With MicGlance 0.0.7 or later, complete the one-time setup below and run this command in a terminal.
+
+```sh
+micglance interactive
+```
+
+Check live microphone status, the selected input and both shortcuts without opening the settings panel. Choose a device, monitor, badge or banner, duration, border, sound and language. Hold-only mode still blocks manual unmute.
+
+| Key | Action |
+| --- | --- |
+| **Space** | Toggle mute on the selected system microphone |
+| **↑ ↓** / **← →** | Move between settings and choose a value |
+| **Enter** / **Esc** | Save or cancel the pending edit |
+| **P** / **S** | Preview effects or start the desktop app |
+| **Q** | Leave the dashboard without stopping the desktop app |
+
+Use a terminal at least 42 columns by 16 rows. For scripts, keep using `micglance status --json`. Interactive mode rejects pipes and `--json`.
+
 ## Run micglance from any folder
 
 Starting with 0.0.6, set up the command once per account.
@@ -120,76 +140,50 @@ Starting with 0.0.6, set up the command once per account.
 
 Check with `micglance --version`, then try `micglance status` or `micglance --help`. Neither platform requires administrator access.
 
-You can now use `micglance` in place of `"$mic"` or `.\micglance.exe` in the portable examples below.
+**Portable use** · Without PATH setup, replace `micglance` with `.\micglance.exe` in the extracted Windows directory or `/Applications/MicGlance.app/Contents/MacOS/micglance` on macOS.
 
 ## Change the language from the CLI
 
 Use `micglance config set language ja` to select Japanese and `micglance config get language` to check your choice. Accepted values are `system`, `en`, `ja`, `zh-CN` and `zh-TW`. The commands and JSON keys stay the same in every language. Switch to **System** before downgrading to 0.0.4 so the older app can read your preferences.
 
-## Use the macOS CLI
+## CLI reference for Windows and macOS
 
-The CLI ships inside the app. If you moved the app to Applications, run these commands in Terminal.
+| Command | What it does |
+| --- | --- |
+| `micglance` or `micglance status` | Read the selected microphone’s mute state. |
+| `micglance interactive` | Open the terminal dashboard. |
+| `micglance devices` · `micglance displays` | List microphone or display IDs. |
+| `micglance probe --json` | Inspect input controls on macOS. |
+| `micglance mute` · `micglance unmute` · `micglance toggle` | Change the system input, even when the desktop app is closed. |
+| `micglance start` · `micglance panel` | Start the background app or open settings. |
+| `micglance preview` · `micglance effects --json` | Preview the indicator or inspect saved and visible effects. |
+| `micglance quit` · `micglance --help` | Stop the desktop app or list commands. |
+
+To enable hold to talk alongside the existing toggle key, run these commands.
 
 ```sh
-mic=/Applications/MicGlance.app/Contents/MacOS/micglance
-"$mic" status --json
-"$mic" devices
-"$mic" probe --json
-"$mic" panel
-"$mic" preview
-"$mic" effects --json
+micglance config set hold-key Ctrl+T
+micglance config set hold-enabled on
 ```
 
-To enable hold to talk alongside your existing toggle key, run these commands.
+For hold-only mode, run `micglance config set enabled off`. Use `on` to restore the toggle key.
+
+For a timed badge with an always-visible border, start the background app without opening the panel.
 
 ```sh
-"$mic" config set hold-key Ctrl+T
-"$mic" config set hold-enabled on
+micglance start
+micglance config set indicator badge
+micglance config set duration-ms 1500
+micglance config set persistent off
+micglance config set border on
+micglance config set games off
+micglance preview
+micglance effects
 ```
 
-For hold-only mode, run `"$mic" config set enabled off`. Use `on` to restore the toggle key.
-
-Use `"$mic" start` for a menu bar launch with no panel and `"$mic" quit` to stop it. The `mute`, `unmute`, and `toggle` commands change the selected system input even when the app is closed. Leave the menu bar app running for shortcuts, overlays, and sounds. Run `"$mic" --help` for all commands.
-
-## Use the Windows CLI
-
-Open PowerShell in the extracted folder. These commands work with the desktop app closed.
-
-```powershell
-.\micglance.exe status
-.\micglance.exe mute
-.\micglance.exe unmute
-.\micglance.exe toggle
-.\micglance.exe devices
-.\micglance.exe displays
-.\micglance.exe status --json
-```
-
-To enable hold to talk alongside your existing toggle key, run these commands.
-
-```powershell
-.\micglance.exe config set hold-key Ctrl+T
-.\micglance.exe config set hold-enabled on
-```
-
-For hold-only mode, run `.\micglance.exe config set enabled off`. Use `on` to restore the toggle key.
-
-For a timed badge with an always-visible border, run the tray without opening the panel.
-
-```powershell
-.\micglance.exe start
-.\micglance.exe config set indicator badge
-.\micglance.exe config set duration-ms 1500
-.\micglance.exe config set persistent off
-.\micglance.exe config set border on
-.\micglance.exe config set games off
-.\micglance.exe preview
-.\micglance.exe effects
-```
-
-- **Settings saved but nothing appears?** Run `.\micglance.exe effects` to check which tray is running, the saved settings, and the currently visible indicators. The tray provides overlays, hotkeys, and sound. Preview temporarily bypasses the game filter.
-- Use `.\micglance.exe panel` to open settings, `.\micglance.exe quit` to stop the tray, and `.\micglance.exe --help` for the full command list.
-- For automation, add `--json`. Exit codes are `0` for success, `1` for an operation failure, and `2` for invalid arguments. Errors go to standard error.
+- **Settings saved but nothing appears?** Run `micglance effects` to check which desktop instance is running, the saved settings, and the currently visible indicators. The tray provides overlays, hotkeys, and sound. Preview temporarily bypasses the game filter.
+- Use `micglance panel` to open settings, `micglance quit` to stop the tray, and `micglance --help` for the full command list.
+- For automation, add `--json` to non-interactive commands. Exit codes are `0` for success, `1` for an operation failure, and `2` for invalid arguments. Errors go to standard error.
 
 ## Install, update, or remove
 
