@@ -12,14 +12,35 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  release:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      runners: ${{ steps.resolve.outputs.runners }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Resolve one public release and its supported platforms
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --json tagName --jq .tagName)
+          runners=$(python3 .github/check_downloads.py --runners "$tag")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "runners=$runners" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: release
     strategy:
       fail-fast: false
       matrix:
-        # Release builds cover macOS 15. Exercise the same public arm64 ZIP
-        # on macOS 26, independently of the older runner queue.
-        os: [windows-2025, macos-26]
+        os: ${{ fromJSON(needs.release.outputs.runners) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -30,16 +51,22 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Fetch the latest public release
+      - name: Fetch published packages
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
         run: |
           set -euo pipefail
           mkdir downloads
-          gh release view --json tagName,assets > release.json
-          tag=$(python -c 'import json; print(json.load(open("release.json"))["tagName"])')
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          gh release download "$tag" --dir downloads --pattern 'MicGlance-*'
-      - name: Verify both archives and exercise the native CLI
+          gh release view "$TAG" --json tagName,assets > release.json
+          gh release download "$TAG" --dir downloads --pattern 'MicGlance-*'
+      - name: Verify archives and exercise the native CLI
+        if: runner.os != 'Linux'
         run: python .github/check_downloads.py release.json downloads
+      - name: Verify archives and exercise the Linux CLI and desktop on a private display
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends unzip xvfb xauth x11-utils dbus fonts-dejavu-core libwebkit2gtk-4.1-0
+          xvfb-run -a dbus-run-session -- python .github/check_downloads.py release.json downloads

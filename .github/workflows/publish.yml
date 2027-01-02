@@ -32,7 +32,8 @@ jobs:
           git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
           # Read just the expected blobs. Never execute code from a delivery branch.
           mkdir "$RUNNER_TEMP/packages"
-          for platform in macos-arm64 win-x64; do
+          targets=$(PYTHONPATH=.github python3 -c 'from release import platforms; import sys; print(*platforms(sys.argv[1]))' "$tag")
+          for platform in $targets; do
             zip="MicGlance-${tag#v}-$platform.zip"
             for file in "$zip" "$zip.sha256"; do
               git cat-file blob "$GITHUB_SHA:incoming/$file" > "$RUNNER_TEMP/packages/$file"
