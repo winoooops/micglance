@@ -19,14 +19,6 @@
 > [!NOTE]
 > 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。
 
-<p align="center">
-  <a href="https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-demo-en-zh.mp4">
-    <img src="screenshots/demo.png" width="520" alt="飞行游戏示意画面中，绿色角标和边框提示麦克风已打开"><br>
-    <strong>下载 55 秒演示视频</strong>
-  </a><br>
-  1080p MP4 · 英语旁白 · 中英双语字幕
-</p>
-
 ## 切换界面语言
 
 MicGlance 启动时默认跟随系统语言。点击右上角地球图标旁的下拉菜单，可选择 **简体中文**、**繁體中文**、**日本語** 或 **English**。设置面板、托盘或菜单栏、角标和横幅会立即切换语言。选择 **跟随系统** 可恢复自动匹配。系统语言暂不支持时，界面会显示英文。
@@ -35,7 +27,7 @@ MicGlance 启动时默认跟随系统语言。点击右上角地球图标旁的�
 | --- | --- |
 | <img src="screenshots/settings-zh-CN.jpg" alt="简体中文设置面板，横幅显示 1.5 秒，屏幕边框关闭" width="360"> | <img src="screenshots/languages-zh-CN.jpg" alt="展开的语言菜单，可跟随系统或选择四种语言。角标显示 3 秒，仅在游戏或全屏时显示边框" width="360"> |
 
-这两张 Windows 截图使用了自定义快捷键 **F10**。Windows 和 macOS 的默认切换键为 **F9**。
+这两张 Windows 截图使用了模拟麦克风和自定义快捷键 **F10**。Windows 和 macOS 的默认切换键为 **F9**。
 
 ## 选择说话方式
 
