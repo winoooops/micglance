@@ -19,6 +19,14 @@ Under **Assets**, choose the ZIP ending in `-macos-arm64.zip`, `-win-x64.zip` or
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
 
+<p align="center">
+  <a href="https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-demo-en-zh.mp4">
+    <img src="screenshots/demo.png" width="520" alt="A green LIVE badge and border over an illustrated flight game"><br>
+    <strong>Download the 55-second demo</strong>
+  </a><br>
+  1080p MP4 · English audio · English and Simplified Chinese subtitles
+</p>
+
 ## Choose your language
 
 MicGlance follows your system language on startup. Open the **globe menu** at the top right to choose **English**, **日本語**, **简体中文** or **繁體中文**. The panel, tray or menu bar, badges and banners update immediately. Choose **System** to follow your computer again. Unsupported languages fall back to English.

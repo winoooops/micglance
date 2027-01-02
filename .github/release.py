@@ -98,8 +98,13 @@ def update_links(text, tag):
     if marker in text:
         row = next(line for line in text.splitlines() if line.startswith("| Windows") and "-win-x64.zip" in line)
         text = text.replace(marker, row.replace("Windows", "Linux").replace("-win-x64.zip", "-linux-x64.zip"))
-    # Only touch download names, release links and version labels.
-    return re.sub(r"(?<=MicGlance-)\d+\.\d+\.\d+|(?<=v)\d+\.\d+\.\d+", tag[1:], text)
+    # Only advance the package table and verification commands. A demo link
+    # must stay on the release that actually carries its MP4.
+    versions = re.compile(r"(?<=MicGlance-)\d+\.\d+\.\d+|(?<=v)\d+\.\d+\.\d+")
+    return "".join(
+        versions.sub(tag[1:], line) if ".zip" in line else line
+        for line in text.splitlines(keepends=True)
+    )
 
 
 def release_notes(tag, digests):
