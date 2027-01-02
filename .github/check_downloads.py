@@ -12,9 +12,9 @@ import zipfile
 from release import GUIDES, LINUX, MAC, WIN, check, platforms, verify, version
 
 
-def runners(tag):
-    # Test the public arm64 ZIP on macOS 26 independently of the macOS 15 build.
-    images = {WIN: "windows-2025", MAC: "macos-26", LINUX: "ubuntu-24.04"}
+def runners(tag, mac="macos-26"):
+    check(mac in ("macos-15", "macos-26"), "Unsupported Apple Silicon runner")
+    images = {WIN: "windows-2025", MAC: mac, LINUX: "ubuntu-24.04"}
     return [images[target] for target in platforms(tag)]
 
 
@@ -200,6 +200,6 @@ def main(metadata, folder):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--runners":
-        print(json.dumps(runners(sys.argv[2])))
+        print(json.dumps(runners(*sys.argv[2:])))
     else:
         main(json.loads(Path(sys.argv[1]).read_bytes()), Path(sys.argv[2]))

@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
+      revision: ${{ steps.resolve.outputs.revision }}
       runners: ${{ steps.resolve.outputs.runners }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -31,7 +32,12 @@ jobs:
         run: |
           set -euo pipefail
           tag=$(gh release view --json tagName --jq .tagName)
-          runners=$(python3 .github/check_downloads.py --runners "$tag")
+          # Keep the post-release test on macOS 26. Use the native build OS
+          # for guide changes and manual checks so the queues are independent.
+          mac=macos-15
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then mac=macos-26; fi
+          runners=$(python3 .github/check_downloads.py --runners "$tag" "$mac")
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "runners=$runners" >> "$GITHUB_OUTPUT"
 
@@ -49,7 +55,8 @@ jobs:
           python-version: "3.12"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: main
+          # Queued runners must check the same guides as the first job.
+          ref: ${{ needs.release.outputs.revision }}
           persist-credentials: false
       - name: Fetch published packages
         shell: bash
