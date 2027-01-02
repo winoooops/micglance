@@ -8,9 +8,9 @@ Toggle mute or hold a shortcut to talk. See your mic state in a banner, a corner
 
 | Platform | Download | Verify | Release notes |
 | --- | --- | --- | --- |
-| macOS · Apple Silicon (arm64) | **[v0.0.8 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-macos-arm64.zip.sha256) | [v0.0.8](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
-| Windows · x64 | **[v0.0.8 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-win-x64.zip.sha256) | [v0.0.8](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
-| Linux · x64 | **[v0.0.8 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-linux-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-linux-x64.zip.sha256) | [v0.0.8](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
+| macOS · Apple Silicon (arm64) | **[v0.0.9 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-macos-arm64.zip.sha256) | [v0.0.9](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
+| Windows · x64 | **[v0.0.9 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-win-x64.zip.sha256) | [v0.0.9](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
+| Linux · x64 | **[v0.0.9 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-linux-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-linux-x64.zip.sha256) | [v0.0.9](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
 
 [Set up on macOS](#macos) · [Set up on Windows](#windows) · [Set up on Linux](#linux) · [Verify a download](#verify-the-download)
 
@@ -237,13 +237,13 @@ Download the ZIP and its checksum to the same folder. Run the matching command i
 **macOS** · In Terminal, look for `OK`.
 
 ```sh
-shasum -a 256 -c MicGlance-0.0.8-macos-arm64.zip.sha256
+shasum -a 256 -c MicGlance-0.0.9-macos-arm64.zip.sha256
 ```
 
 **Windows** · In PowerShell, a match returns `True`.
 
 ```powershell
-$zip = 'MicGlance-0.0.8-win-x64.zip'
+$zip = 'MicGlance-0.0.9-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
@@ -251,7 +251,7 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 **Linux** · In a terminal, look for `OK`.
 
 ```sh
-sha256sum -c MicGlance-0.0.8-linux-x64.zip.sha256
+sha256sum -c MicGlance-0.0.9-linux-x64.zip.sha256
 ```
 
 ## Feedback

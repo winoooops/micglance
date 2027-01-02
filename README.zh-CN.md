@@ -8,9 +8,9 @@
 
 | 平台 | 下载 | 校验与说明 |
 | --- | --- | --- |
-| macOS · Apple 芯片（arm64） | **[下载 v0.0.8](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-macos-arm64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
-| Windows x64 | **[下载 v0.0.8](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
-| Linux x64 | **[下载 v0.0.8](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-linux-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.8/MicGlance-0.0.8-linux-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.8) |
+| macOS · Apple 芯片（arm64） | **[下载 v0.0.9](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-macos-arm64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
+| Windows x64 | **[下载 v0.0.9](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
+| Linux x64 | **[下载 v0.0.9](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-linux-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.9/MicGlance-0.0.9-linux-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.9) |
 
 [macOS 快速上手](#macos) · [Windows 快速上手](#windows) · [Linux 快速上手](#linux) · [校验下载文件](#校验下载文件)
 
@@ -237,7 +237,7 @@ micglance effects
 将 ZIP 和对应的 `.sha256` 文件下载到同一目录，在该目录中打开“终端”并运行以下命令。显示 `OK` 表示校验值一致。
 
 ```sh
-shasum -a 256 -c MicGlance-0.0.8-macos-arm64.zip.sha256
+shasum -a 256 -c MicGlance-0.0.9-macos-arm64.zip.sha256
 ```
 
 ### Windows
@@ -245,7 +245,7 @@ shasum -a 256 -c MicGlance-0.0.8-macos-arm64.zip.sha256
 将 ZIP 和校验文件下载到同一目录，在该目录中打开 PowerShell 并运行以下命令。返回 `True` 表示校验值一致。
 
 ```powershell
-$zip = 'MicGlance-0.0.8-win-x64.zip'
+$zip = 'MicGlance-0.0.9-win-x64.zip'
 $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
@@ -255,7 +255,7 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 将 ZIP 和对应的 `.sha256` 文件放在同一目录，在该目录中打开终端并运行以下命令。显示 `OK` 表示校验值一致。
 
 ```sh
-sha256sum -c MicGlance-0.0.8-linux-x64.zip.sha256
+sha256sum -c MicGlance-0.0.9-linux-x64.zip.sha256
 ```
 
 ## 反馈与建议
