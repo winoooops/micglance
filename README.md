@@ -4,16 +4,17 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Press **F9** to toggle mute, or enable **Hold to talk** to speak while you hold a shortcut. See your mic state in a banner, a corner badge or a screen border. MicGlance stays in the macOS menu bar or Windows system tray when you close settings.
+Toggle mute or hold a shortcut to talk. See your mic state in a banner, a corner badge or a screen border on the monitor you choose. Use the desktop panel, terminal dashboard or command line on Windows, macOS and Linux.
 
 | Platform | Download | Verify | Release notes |
 | --- | --- | --- | --- |
 | macOS · Apple Silicon (arm64) | **[v0.0.7 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-macos-arm64.zip.sha256) | [v0.0.7](https://github.com/winoooops/micglance/releases/tag/v0.0.7) |
 | Windows · x64 | **[v0.0.7 ZIP](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-win-x64.zip.sha256) | [v0.0.7](https://github.com/winoooops/micglance/releases/tag/v0.0.7) |
+<!-- linux-x64-download -->
 
-[Set up on macOS](#macos) · [Set up on Windows](#windows) · [Verify a download](#verify-the-download)
+[Set up on macOS](#macos) · [Set up on Windows](#windows) · [Set up on Linux](#linux) · [Verify a download](#verify-the-download)
 
-Under **Assets**, choose the ZIP ending in `-macos-arm64.zip` or `-win-x64.zip`. GitHub’s **Source code** archives contain the public repository files, including documentation and release scripts.
+Under **Assets**, choose the ZIP ending in `-macos-arm64.zip`, `-win-x64.zip` or `-linux-x64.zip` (from 0.0.8). GitHub’s **Source code** archives contain the public repository files, including documentation and release scripts.
 
 > [!NOTE]
 > Use this public repository’s [Issues](https://github.com/winoooops/micglance/issues) only to [report bugs](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20) or [request features](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20). Development takes place in a private repository. We don’t accept code contributions or pull requests here.
@@ -26,16 +27,16 @@ MicGlance follows your system language on startup. Open the **globe menu** at th
 | --- | --- |
 | <img src="screenshots/settings.jpg" alt="English settings with a 1.5-second banner and the border off" width="360"> | <img src="screenshots/languages.jpg" alt="Open language menu with System and four languages, a three-second badge and a border for games or fullscreen" width="360"> |
 
-These Windows examples use a custom **F10** shortcut. The default is **F9**.
+These Windows examples use a custom **F10** shortcut. The Windows and macOS default is **F9**.
 
 ## Choose how to talk
 
-**Toggle mute** and **Hold to talk** each have a shortcut and a switch. Upgrading keeps your toggle key. New profiles use **F9**. Hold to talk starts off so **Ctrl+T** stays available for browser tabs.
+**Toggle mute** and **Hold to talk** have separate shortcuts and switches. Upgrading keeps your toggle key. On Windows and macOS, new profiles enable **F9** for toggle and leave **Ctrl+T** off so it stays available for browser tabs. On Linux, [set up desktop shortcuts](#linux) first. Both start off.
 
-- **Use both** — Turn on **Hold to talk** and leave **Toggle mute** on. Hold **Ctrl+T** to speak. Releasing either key mutes the mic, even if it was already live.
+- **Use both** — Enable both switches. Press the toggle key to switch mute or hold the talk shortcut to speak. Ending a hold always mutes the mic, even if it was already live. On Windows and macOS, releasing either key ends the hold. On Linux, release the main key (**T** in **Ctrl+T**) and verify mute.
 - **Speak only while holding** — Turn on **Hold to talk**, then turn off **Toggle mute**. MicGlance disables manual and CLI unmute in this mode.
 
-Click either key button and press a new combination to record it and enable that row. Use different shortcuts for the two actions. With hold enabled, MicGlance starts muted. Keep the tray or menu bar app running.
+Click either key button and press a new combination to record it and enable that row. Use different shortcuts for the two actions. With hold enabled, MicGlance starts muted. Keep the desktop app running.
 
 Other apps can also change the system mic state. Check mute again after a crash or a device reconnect.
 
@@ -60,7 +61,7 @@ The banner shows a waveform when live and six dots when muted. These are fixed s
 
 ## What the tests cover
 
-[View the Windows and macOS test runs](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). Each job downloads the latest public ZIPs, checks both SHA-256 files against the archives and GitHub’s asset digests, and verifies the contents, CPU architectures and links in both guides. It runs the packaged CLI on its native OS with temporary profiles. The run summary includes the version and hash.
+[View the published download tests](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml). The jobs check each ZIP against its SHA-256 file and GitHub’s asset digest, verify archive contents, CPU architectures and links in both guides, and run the packaged CLI on its native OS with temporary profiles. From 0.0.8, the Linux job also opens the panel on a virtual display, checks the reported badge and border state, and verifies shutdown. The summary includes the version and hash.
 
 The [test script](.github/check_downloads.py) checks language preferences, independent shortcuts, duplicate binding rejection, badge and border settings, timer limits, profile isolation and error handling. It leaves the microphone alone. A passing run cannot establish live audio behavior, in-game overlay support or anti-cheat approval.
 
@@ -88,6 +89,25 @@ The Windows x64 preview is unsigned. The panel requires Microsoft Edge WebView2.
 
 Close the panel with **Esc** to keep MicGlance running in the tray. Right-click the tray icon to reopen settings or quit.
 
+### Linux
+
+The **Linux x64 ZIP** targets Ubuntu 24.04 on x86-64. Use GNU coreutils and the tools for your existing sound server. Native PipeWire needs `pw-dump` and `wpctl` (`pipewire-bin` and `wireplumber`). PulseAudio and PipeWire’s Pulse service use `pactl` (`pulseaudio-utils`). The panel also needs GTK 3 and WebKitGTK 4.1 (`libgtk-3-0t64` and `libwebkit2gtk-4.1-0`).
+
+Extract the ZIP to a permanent folder and keep both executables together. Open a terminal there in your desktop session. Run as your own user, without `sudo`.
+
+```sh
+chmod +x micglance micglance-desktop
+./micglance devices
+./micglance status
+./micglance panel
+```
+
+Use **Preview** to check the indicator without changing mute. For terminal controls without the panel, run `./micglance interactive`. Check which input you selected before unmuting it. Other apps using that input can hear you.
+
+- **Tray and effects** — The tray needs `libayatana-appindicator3-1` and a StatusNotifier watcher. Without a tray, closing the panel quits the app. Effects need X11 or a Wayland compositor supporting layer shell with `libgtk-layer-shell0`.
+- **Optional shortcuts** — Follow the bundled `README.md` to install `app.micglance.MicGlance.desktop` with the absolute path to `micglance-desktop`. Enable the chosen shortcut in the panel and approve your desktop’s GlobalShortcuts portal request. Check `desktop.shortcuts` and `desktop.triggers` in `./micglance effects --json` for availability and the keys actually assigned. If hold is your only shortcut and permission fails, switch hold off to restore manual unmute.
+- **Hold to talk on niri 26.12** — With the portal alone, releasing **Ctrl** first in **Ctrl+T** keeps the mic live until you release **T**. Use a single key or follow the bundled guide to install `niri-hold-ctrl.kdl` for Ctrl release. Test both release orders before a call.
+
 ### Read the indicators
 
 | Indicator | Microphone state |
@@ -111,6 +131,8 @@ In **Display effects**, pick a monitor first. The picker is disabled when only o
 
 **Only in games or fullscreen** controls the border. On macOS it checks the foreground app’s game category or whether a window fills the display. On Windows it checks for Apex Legends or a fullscreen foreground window. Turn it off for a border on the desktop. Exclusive fullscreen can cover desktop overlays. Try borderless windowed mode if the overlay disappears.
 
+Linux has no automatic game detection. If the border appears only during previews, run `micglance config set games off`. Keep the desktop app running to list displays and see effects.
+
 ## Interactive terminal
 
 With MicGlance 0.0.7 or later, complete the one-time setup below and run this command in a terminal.
@@ -127,6 +149,7 @@ Check live microphone status, the selected input and both shortcuts without open
 | **↑ ↓** / **← →** | Move between settings and choose a value |
 | **Enter** / **Esc** | Save or cancel the pending edit |
 | **P** / **S** | Preview effects or start the desktop app |
+| **G** | Open the settings panel (from 0.0.8) |
 | **Q** | Leave the dashboard without stopping the desktop app |
 
 Use a terminal at least 42 columns by 16 rows. For scripts, keep using `micglance status --json`. Interactive mode rejects pipes and `--json`.
@@ -137,16 +160,17 @@ Starting with 0.0.6, set up the command once per account.
 
 - **Windows** · Run `.\Install.ps1` in the extracted folder. The installer adds the installed bin folder to your user PATH. Use `-NoPath` to skip this step or `-RemoveFromPath` to remove the entry without deleting the app. Restart already-open terminals.
 - **macOS** · Move the app to Applications, then run `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli` once. This appends a line marked `# MicGlance PATH` to your zsh startup file. Open a new terminal. Remove the marked line to undo. For other shells, add the app’s `Contents/MacOS` directory to PATH in the shell’s startup file.
+- **Linux** · Add the folder containing both executables to your shell’s PATH. For example, if you extracted to `~/.local/opt/micglance`, add `export PATH="$HOME/.local/opt/micglance:$PATH"` to `~/.bashrc` and open a new Bash terminal.
 
-Check with `micglance --version`, then try `micglance status` or `micglance --help`. Neither platform requires administrator access.
+Check with `micglance --version`, then try `micglance status` or `micglance --help`. Setting up PATH does not require administrator access.
 
-**Portable use** · Without PATH setup, replace `micglance` with `.\micglance.exe` in the extracted Windows directory or `/Applications/MicGlance.app/Contents/MacOS/micglance` on macOS.
+**Portable use** · Without PATH setup, replace `micglance` with `.\micglance.exe` in the extracted Windows directory, `./micglance` in the Linux directory or `/Applications/MicGlance.app/Contents/MacOS/micglance` on macOS.
 
 ## Change the language from the CLI
 
 Use `micglance config set language ja` to select Japanese and `micglance config get language` to check your choice. Accepted values are `system`, `en`, `ja`, `zh-CN` and `zh-TW`. The commands and JSON keys stay the same in every language. Switch to **System** before downgrading to 0.0.4 so the older app can read your preferences.
 
-## CLI reference for Windows and macOS
+## CLI reference for Windows, macOS and Linux
 
 | Command | What it does |
 | --- | --- |
@@ -159,16 +183,17 @@ Use `micglance config set language ja` to select Japanese and `micglance config 
 | `micglance preview` · `micglance effects --json` | Preview the indicator or inspect saved and visible effects. |
 | `micglance quit` · `micglance --help` | Stop the desktop app or list commands. |
 
-To enable hold to talk alongside the existing toggle key, run these commands.
+To enable both shortcuts, run these commands. Linux also requires [desktop approval](#linux).
 
 ```sh
+micglance config set enabled on
 micglance config set hold-key Ctrl+T
 micglance config set hold-enabled on
 ```
 
 For hold-only mode, run `micglance config set enabled off`. Use `on` to restore the toggle key.
 
-For a timed badge with an always-visible border, start the background app without opening the panel.
+For a timed badge with an always-visible border, start the desktop app and apply these settings.
 
 ```sh
 micglance start
@@ -181,8 +206,8 @@ micglance preview
 micglance effects
 ```
 
-- **Settings saved but nothing appears?** Run `micglance effects` to check which desktop instance is running, the saved settings, and the currently visible indicators. The tray provides overlays, hotkeys, and sound. Preview temporarily bypasses the game filter.
-- Use `micglance panel` to open settings, `micglance quit` to stop the tray, and `micglance --help` for the full command list.
+- **Settings saved but nothing appears?** Run `micglance effects` to check which desktop instance is running, the saved settings, and the currently visible indicators. The desktop app provides overlays, hotkeys and sound. Preview temporarily bypasses the game filter.
+- Use `micglance panel` to open settings, `micglance quit` to stop the desktop app, and `micglance --help` for the full command list.
 - For automation, add `--json` to non-interactive commands. Exit codes are `0` for success, `1` for an operation failure, and `2` for invalid arguments. Errors go to standard error.
 
 ## Install, update, or remove
@@ -200,6 +225,10 @@ Quit MicGlance from the menu bar before replacing the app in Applications. To re
 **Update** — Quit the tray, extract the new ZIP, and run the installer again or replace the portable files. Preferences stay in `%LOCALAPPDATA%\MicGlance5\preferences.json` for compatibility with earlier builds.
 
 **Remove** — If installed, run `.\Install.ps1 -RemoveFromPath` in the extracted folder first. Quit the tray, delete the two MicGlance executables from the portable or installed folder, and remove the MicGlance Start menu shortcut if installed. Delete the preferences file only if you want to reset your settings.
+
+### On Linux
+
+Run `./micglance quit` before replacing both executables. Update your launcher, PATH and any niri bindings if the path changes. To uninstall, quit the app, remove the extracted files and undo any launcher, PATH and niri setup. Preferences remain at `${XDG_CONFIG_HOME:-$HOME/.config}/micglance/preferences.json`.
 
 ## Verify the download
 
@@ -219,6 +248,12 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
 
+**Linux** · In a terminal, look for `OK`.
+
+```sh
+sha256sum -c MicGlance-0.0.8-linux-x64.zip.sha256
+```
+
 ## Feedback
 
-Search [existing issues](https://github.com/winoooops/micglance/issues) before opening a new one. For a bug, include your operating system, processor type, MicGlance version, and steps to reproduce. For a feature request, describe what you want to do and how the change would help. Remove device IDs and personal paths from logs or screenshots before posting.
+Search [existing issues](https://github.com/winoooops/micglance/issues) before opening a new one. For a bug, include your operating system, processor type, MicGlance version, and steps to reproduce. On Linux, include the distribution, desktop, X11 or Wayland session and sound server. For a feature request, describe what you want to do and how the change would help. Remove device IDs and personal paths from logs or screenshots before posting.

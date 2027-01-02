@@ -4,14 +4,17 @@
 
 [English](README.md) · 简体中文
 
-按 **F9** 切换麦克风静音，或启用 **按住说话**，按住快捷键时开麦，松开即静音。关掉设置面板后，MicGlance 仍会在 macOS 菜单栏或 Windows 系统托盘运行。可在主屏或副屏上用横幅、角标或边框查看麦克风状态。
+用快捷键切换静音或按住说话，在主屏或副屏上通过横幅、角标或边框查看麦克风状态。Windows、macOS 和 Linux 均可使用桌面设置面板、终端交互界面和命令行。
 
 | 平台 | 下载 | 校验与说明 |
 | --- | --- | --- |
 | macOS · Apple 芯片（arm64） | **[下载 v0.0.7](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-macos-arm64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-macos-arm64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.7) |
 | Windows x64 | **[下载 v0.0.7](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-win-x64.zip)** | [SHA-256](https://github.com/winoooops/micglance/releases/download/v0.0.7/MicGlance-0.0.7-win-x64.zip.sha256) · [版本说明](https://github.com/winoooops/micglance/releases/tag/v0.0.7) |
+<!-- linux-x64-download -->
 
-在发布页的 **Assets** 中，搭载 Apple 芯片的 Mac 请选择文件名以 `-macos-arm64.zip` 结尾的压缩包，Windows x64 请选择以 `-win-x64.zip` 结尾的压缩包。GitHub 自动生成的 **Source code** 压缩包包含本公开仓库的文档、图片和发布脚本。
+[macOS 快速上手](#macos) · [Windows 快速上手](#windows) · [Linux 快速上手](#linux) · [校验下载文件](#校验下载文件)
+
+在发布页的 **Assets** 中，根据平台选择文件名以 `-macos-arm64.zip`、`-win-x64.zip` 或 `-linux-x64.zip` 结尾的压缩包。Linux 版从 0.0.8 起提供。GitHub 自动生成的 **Source code** 压缩包包含本公开仓库的文档、图片和发布脚本。
 
 > [!NOTE]
 > 本公开仓库的 [Issues](https://github.com/winoooops/micglance/issues) 仅用于[反馈和跟踪问题](https://github.com/winoooops/micglance/issues/new?title=%5BBug%5D%20)以及[提出功能需求](https://github.com/winoooops/micglance/issues/new?title=%5BFeature%5D%20)。开发工作在私有仓库中进行，这里不接受代码贡献或合并请求（PR）。
@@ -24,16 +27,16 @@ MicGlance 启动时默认跟随系统语言。点击右上角地球图标旁的�
 | --- | --- |
 | <img src="screenshots/settings-zh-CN.jpg" alt="简体中文设置面板，横幅显示 1.5 秒，屏幕边框关闭" width="360"> | <img src="screenshots/languages-zh-CN.jpg" alt="展开的语言菜单，可跟随系统或选择四种语言。角标显示 3 秒，仅在游戏或全屏时显示边框" width="360"> |
 
-这两张 Windows 截图使用了自定义快捷键 **F10**。默认快捷键为 **F9**。
+这两张 Windows 截图使用了自定义快捷键 **F10**。Windows 和 macOS 的默认切换键为 **F9**。
 
 ## 选择说话方式
 
-**切换静音** 和 **按住说话** 各有一个快捷键和开关。升级会保留原来的切换键，新配置默认使用 **F9**。按住说话默认关闭，以免占用浏览器新建标签页的 **Ctrl+T**。
+**切换静音** 和 **按住说话** 各有一个快捷键和开关。升级会保留原来的切换键。Windows 和 macOS 上的新配置默认启用 **F9**，按住说话默认关闭，以免占用浏览器新建标签页的 **Ctrl+T**。Linux 上两个开关默认都关闭，请先[设置桌面快捷键](#linux)。
 
-- **两种方式都用**　打开 **按住说话**，保留 **切换静音**。按住 **Ctrl+T** 说话。松开 Ctrl 或 T 都会静音，即使按下前已经开麦。
+- **两种方式都用**　打开两个开关。按切换键可以开麦或静音，也可按住说话键临时开麦。即使按下前已经开麦，结束按住说话后也会静音。在 Windows 和 macOS 上，松开组合键中的任一键都会静音。在 Linux 上请松开主键（如 **Ctrl+T** 中的 **T**）并确认静音状态。
 - **只在按住时开麦**　打开 **按住说话**，再关闭 **切换静音**。MicGlance 会禁用手动开麦和命令行取消静音。
 
-点击对应行的按键按钮，按下新组合键即可录入并启用这一行。两个快捷键不能相同。开启按住说话后，MicGlance 启动时会将麦克风静音。请保持托盘或菜单栏程序运行。
+点击对应行的按键按钮，按下新组合键即可录入并启用这一行。两个快捷键不能相同。开启按住说话后，MicGlance 启动时会将麦克风静音。请保持桌面端运行。
 
 其他应用也可以更改系统麦克风状态。如果 MicGlance 意外退出或麦克风断开后重新连接，请再次确认静音状态。
 
@@ -58,7 +61,7 @@ MicGlance 启动时默认跟随系统语言。点击右上角地球图标旁的�
 
 ## 自动化测试覆盖范围
 
-[查看 Windows 和 macOS 的测试记录](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)。每个任务都会下载最新公开版本的两个 ZIP，核对 SHA-256 校验文件、压缩包和 GitHub 记录的摘要，检查文件清单、处理器架构及中英文下载链接，然后在对应系统上用临时配置运行包内的命令行程序。测试摘要包含版本号和文件哈希。
+[查看已发布安装包的测试记录](https://github.com/winoooops/micglance/actions/workflows/check-downloads.yml)。各项任务会核对 ZIP、SHA-256 校验文件和 GitHub 记录的摘要，检查文件清单、处理器架构及中英文下载链接，再在对应系统上用临时配置运行包内的命令行程序。从 0.0.8 起，Linux 测试还会在虚拟显示器上打开面板，检查程序报告的角标和边框状态，并验证程序能否正常退出。测试摘要包含版本号和文件哈希。
 
 [测试脚本](.github/check_downloads.py)会检查语言偏好、两个快捷键能否独立设置、重复组合键能否被拒绝，以及角标和边框设置能否保存，并验证计时范围、配置隔离和错误处理。测试不会操作麦克风。通过测试并不能证明真实通话或游戏内显示正常，也不代表获得反作弊系统认证。
 
@@ -86,6 +89,25 @@ Windows 预览版尚未进行代码签名。设置面板需要 Microsoft Edge We
 
 按 **Esc** 收起面板后，MicGlance 会留在系统托盘中。右键单击托盘图标，可以重新打开设置或退出程序。
 
+### Linux
+
+**Linux x64 版**以 Ubuntu 24.04（x86-64）为目标环境。请使用 GNU coreutils 和当前音频服务对应的工具。原生 PipeWire 需要 `pw-dump` 和 `wpctl`（`pipewire-bin`、`wireplumber`）。PulseAudio 和 PipeWire 的 Pulse 兼容服务使用 `pactl`（`pulseaudio-utils`）。桌面面板还需要 GTK 3 和 WebKitGTK 4.1（`libgtk-3-0t64`、`libwebkit2gtk-4.1-0`）。
+
+将 ZIP 解压到固定目录，两个可执行文件放在一起。用登录桌面的用户在该目录打开终端，运行以下命令，无需 `sudo`。
+
+```sh
+chmod +x micglance micglance-desktop
+./micglance devices
+./micglance status
+./micglance panel
+```
+
+点击 **预览** 查看效果，预览不会改变静音状态。只用终端时可运行 `./micglance interactive`。开麦前请确认所选设备，其他使用该输入设备的应用也可能收到声音。
+
+- **托盘和屏幕提示**　托盘需要 `libayatana-appindicator3-1` 和桌面提供的 StatusNotifier 监听服务。没有托盘时，关闭面板会退出桌面端。屏幕提示需要 X11，或支持 layer shell 的 Wayland 合成器和 `libgtk-layer-shell0`。
+- **全局快捷键（可选）**　按压缩包内 `README.zh-CN.md` 的说明安装 `app.micglance.MicGlance.desktop`，填入 `micglance-desktop` 的绝对路径。在面板里开启需要的快捷键，并在桌面弹出的 GlobalShortcuts 授权窗口中确认。运行 `./micglance effects --json`，查看 `desktop.shortcuts` 和 `desktop.triggers`，确认授权状态和实际分配的按键。如果仅开启按住说话却未能授权，请先关闭此功能，恢复手动开麦。
+- **niri 26.12 上的按住说话**　只使用桌面门户时，按住 **Ctrl+T** 后若先松开 **Ctrl**，麦克风会一直开着，直到松开 **T**。可以改用单键，或按包内指南配置 `niri-hold-ctrl.kdl`，让先松开 Ctrl 也能静音。通话前请分别测试两种松键顺序。
+
 ## 读懂状态提示
 
 | 状态提示 | 系统麦克风状态 |
@@ -109,6 +131,8 @@ Windows 预览版尚未进行代码签名。设置面板需要 Microsoft Edge We
 
 **仅在游戏或全屏时显示** 只限制屏幕边框。macOS 版根据前台应用的游戏分类或窗口是否覆盖整块屏幕来判断，可能漏掉部分游戏。Windows 版识别 Apex Legends 或前台全屏窗口。希望在桌面上也看到边框时，请关闭此选项。全屏应用可能会遮住提示，可以尝试无边框窗口模式。
 
+Linux 暂不支持自动识别游戏。如果只有预览时才显示边框，请运行 `micglance config set games off`。列出显示器和使用屏幕提示时，请保持桌面端运行。
+
 ## 终端交互模式
 
 使用 0.0.7 或更高版本，完成下方的一次性设置后，在终端运行以下命令。
@@ -125,6 +149,7 @@ micglance interactive
 | **↑ ↓** / **← →** | 上下选择设置，左右预选新值 |
 | **Enter** / **Esc** | 保存或取消编辑 |
 | **P** / **S** | 预览屏幕提示或启动桌面端 |
+| **G** | 打开设置面板（从 0.0.8 起） |
 | **Q** | 退出交互界面，保留正在运行的桌面端 |
 
 建议终端至少为 42 列、16 行。脚本请使用 `micglance status --json`。交互模式需要终端，不接受管道或 `--json`。
@@ -135,6 +160,7 @@ micglance interactive
 
 - **Windows** · 在解压目录运行 `.\Install.ps1`，安装脚本会将程序目录加入当前用户的 PATH。使用 `-NoPath` 跳过，或用 `-RemoveFromPath` 仅移除路径并保留应用。已打开的终端需完全退出后再打开。
 - **macOS** · 将应用移到“应用程序”，运行一次 `/Applications/MicGlance.app/Contents/MacOS/micglance install-cli`。这会在 zsh 启动文件中追加带有 `# MicGlance PATH` 标记的一行。重新打开终端即可使用，删除该行即可撤销。其他 shell 用户可以自行将应用内的 `Contents/MacOS` 目录加入 PATH。
+- **Linux** · 将两个可执行文件所在的目录加入 shell 的 PATH。例如，若已解压到 `~/.local/opt/micglance`，可将 `export PATH="$HOME/.local/opt/micglance:$PATH"` 加到 `~/.bashrc`，再打开新的 Bash 终端。
 
 无需管理员权限。用 `micglance --version` 确认版本，再试试 `micglance status` 或 `micglance --help`。
 
@@ -142,9 +168,9 @@ micglance interactive
 
 用 `micglance config set language zh-CN` 切换到简体中文，用 `micglance config get language` 查看当前选择。可选值为 `system`（跟随系统）、`en`（英文）、`ja`（日语）、`zh-CN`（简体中文）和 `zh-TW`（繁体中文）。切换界面语言不会改变命令或 JSON 字段名。回退到 0.0.4 前，请先选回 **跟随系统**，以便旧版读取配置。
 
-**便携使用**　如果没有配置 PATH，请将下方示例中的 `micglance` 替换为 Windows 解压目录中的 `.\micglance.exe`，或 macOS 上的 `/Applications/MicGlance.app/Contents/MacOS/micglance`。
+**便携使用**　如果没有配置 PATH，请将下方示例中的 `micglance` 替换为 Windows 解压目录中的 `.\micglance.exe`、Linux 解压目录中的 `./micglance` 或 macOS 上的 `/Applications/MicGlance.app/Contents/MacOS/micglance`。
 
-### Windows 和 macOS 常用命令
+### Windows、macOS 和 Linux 常用命令
 
 | 命令 | 用途 |
 | --- | --- |
@@ -157,16 +183,17 @@ micglance interactive
 | `micglance preview`、`micglance effects --json` | 预览效果，或查看保存的设置和当前可见的提示。 |
 | `micglance quit`、`micglance --help` | 退出桌面端，或查看全部命令。 |
 
-要保留切换键并启用按住说话，可运行以下命令。
+要同时启用两种快捷键，可运行以下命令。Linux 还需[获得桌面授权](#linux)。
 
 ```powershell
+micglance config set enabled on
 micglance config set hold-key Ctrl+T
 micglance config set hold-enabled on
 ```
 
 只想按住说话时，运行 `micglance config set enabled off`。将 `off` 改为 `on` 可重新启用切换键。
 
-要让边框常驻，并在切换静音时短暂显示右上角标记，可以用以下命令启动托盘程序并完成设置，无需打开面板。
+要让边框常驻，并在切换静音时短暂显示右上角标，可用以下命令启动桌面端并完成设置。
 
 ```powershell
 micglance start
@@ -179,8 +206,8 @@ micglance preview
 micglance effects
 ```
 
-- **保存了设置，屏幕却没有变化？** 运行 `micglance effects`，检查正在运行的托盘版本、已保存的设置和当前可见的提示。屏幕效果、全局快捷键和提示音都需要托盘程序运行。预览会临时忽略游戏限制。
-- 运行 `micglance panel` 打开设置，`micglance quit` 退出托盘程序，`micglance --help` 查看全部命令。
+- **保存了设置，屏幕却没有变化？** 运行 `micglance effects`，检查正在运行的桌面端版本、已保存的设置和当前可见的提示。屏幕效果、全局快捷键和提示音都需要桌面端运行。预览会临时忽略游戏限制。
+- 运行 `micglance panel` 打开设置，`micglance quit` 退出桌面端，`micglance --help` 查看全部命令。
 - 编写脚本时，非交互命令可添加 `--json`。退出码 `0` 表示成功，`1` 表示操作失败，`2` 表示参数有误。错误信息写入标准错误流。
 
 ## 安装、更新与卸载
@@ -198,6 +225,10 @@ micglance effects
 **更新**　退出托盘程序，解压新版本后重新运行安装脚本，或替换便携版文件。为兼容早期版本，偏好设置仍保存在 `%LOCALAPPDATA%\MicGlance5\preferences.json` 中。
 
 **卸载**　如已安装，先在解压目录运行 `.\Install.ps1 -RemoveFromPath`。退出托盘程序，删除便携目录或安装目录中的两个 MicGlance 可执行文件。如果安装过快捷方式，也请从开始菜单中删除。只有需要重置设置时才删除偏好设置文件。
+
+### Linux
+
+先运行 `./micglance quit` 退出桌面端，再替换两个可执行文件。如果更改安装目录，请同步更新启动器、PATH 和 niri 快捷键路径。卸载时退出程序，删除解压文件，撤销已配置的启动器、PATH 和 niri 设置。偏好设置会保留在 `${XDG_CONFIG_HOME:-$HOME/.config}/micglance/preferences.json`。
 
 ## 校验下载文件
 
@@ -219,6 +250,14 @@ $expected = ((Get-Content "$zip.sha256" -Raw) -split '\s+')[0]
 (Get-FileHash $zip -Algorithm SHA256).Hash -eq $expected
 ```
 
+### Linux
+
+将 ZIP 和对应的 `.sha256` 文件放在同一目录，在该目录中打开终端并运行以下命令。显示 `OK` 表示校验值一致。
+
+```sh
+sha256sum -c MicGlance-0.0.8-linux-x64.zip.sha256
+```
+
 ## 反馈与建议
 
-提交前请先搜索[已有问题](https://github.com/winoooops/micglance/issues)。反馈故障时，请附上 macOS 或 Windows 版本、MicGlance 版本和复现步骤。提出功能需求时，请说明使用场景以及希望解决的问题。公开日志或截图前，请移除设备 ID 和个人目录路径。
+提交前请先搜索[已有问题](https://github.com/winoooops/micglance/issues)。反馈故障时，请附上 操作系统版本、处理器架构、MicGlance 版本和复现步骤。Linux 用户请补充发行版、桌面环境、会话类型（X11 或 Wayland）和音频服务。提出功能需求时，请说明使用场景以及希望解决的问题。公开日志或截图前，请移除设备 ID 和个人目录路径。
